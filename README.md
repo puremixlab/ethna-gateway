@@ -16,7 +16,11 @@ Nginx 会先向 Kinpin 查询对应 `.eth` 站点。设置已开启，且最新�
 
 [ethna.me 首页](https://ethna.me/)由现有网关 Worker 提供。页面按浏览器语言选择中文或英文，也能手动切换。首屏以 Puremix 演示从 ENS 名称到网关地址的转换，下方提供两种真实访问入口。输入单级 `.eth` 名称会打开对应站点子域，输入原生 IPNS 名称或以 `/ipns/` 开头的地址会打开根域路径。表单通过 HTTP 跳转打开站点，关闭 JavaScript 时也能使用。
 
-更新首页时，用 Cloudflare 的 [Worker 内容更新接口](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/content/methods/update/)上传下面的模块。主模块是 `geo-worker.mjs`。在项目目录运行 `node --test homepage/home.test.mjs` 可以检查页面语言、地址转换和静态资源路由。
+### Worker 发布
+
+在项目目录运行 `node --test homepage/home.test.mjs` 可以检查页面语言、地址转换和静态资源路由。发布脚本通过 Cloudflare 的内容更新接口上传 `ethna-geo-gateway` 的模块，同时保留线上 Worker 的绑定和路由。[Cloudflare 内容更新接口](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/content/methods/update/)
+
+在 Cloudflare Workers Builds 连接此仓库，生产分支选择 `main`。构建命令填 `node --test homepage/home.test.mjs`，发布命令填 `node scripts/deploy-worker.mjs`。脚本使用 `CLOUDFLARE_ACCOUNT_ID` 和发布用的 `CLOUDFLARE_API_TOKEN`，本地可运行 `node scripts/deploy-worker.mjs --dry-run` 检查上传清单。[Workers Builds 配置](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 
 | 文件 | 上传类型 |
 | --- | --- |

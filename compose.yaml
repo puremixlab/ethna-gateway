@@ -1,0 +1,104 @@
+name: ethna-gateway
+
+services:
+  kubo:
+    # Kubo v0.43.2
+    image: ipfs/kubo@sha256:31b965f24ee47e3cb3832a5e3973f5102dd643932a9621a8c2fd7dbe5a0a799b
+    command: ["daemon", "--enable-gc"]
+    restart: unless-stopped
+    environment:
+      IPFS_PROFILE: server
+    volumes:
+      - kubo-data:/data/ipfs
+      - ./configure-kubo.sh:/container-init.d/10-ethna-gateway.sh:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETGID, SETUID]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "ipfs", "diag", "healthy"]
+      interval: 30s
+      timeout: 10s
+      start_period: 25s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      nginx:
+        aliases:
+          - ethna-kubo
+
+  ens-resolver:
+    # Listener settings and image pin from the upstream local gateway deployment.
+    # https://github.com/ethlimo/dweb-proxy-api/blob/main/local_gateway/docker-compose.yml
+    image: ghcr.io/ethlimo/dweb-proxy-api:main@sha256:f35bc1b2c777980dc5e5f34a8e1093f01dc9711ddb9ee68ef5f8a0e5e12d9cfe
+    restart: unless-stopped
+    environment:
+      ETH_RPC_ENDPOINT: ${ETHNA_ETH_RPC_ENDPOINT:-https://ethereum.publicnode.com}
+      ETH_CHAIN_ID: "1"
+      DNSQUERY_ENABLED: "true"
+      DNSQUERY_LISTEN_PORT: "11000"
+      REDIS_URL: redis://ens-cache:6379
+      CACHE_TTL: "300"
+      DATAURL_ENABLED: "false"
+      LOG_LEVEL: warn
+    depends_on:
+      ens-cache:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    networks:
+      nginx:
+        aliases:
+          - ethna-ens-resolver
+      resolver-cache:
+
+  ens-cache:
+    image: redis:7.4@sha256:3e0669e42d4fe421c9dea0ba5fbc04d336b80b4f32a6c7d25bee3a1d089288a1
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "32mb", "--maxmemory-policy", "allkeys-lru"]
+    user: redis
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 96m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    networks:
+      - resolver-cache
+
+networks:
+  nginx:
+    name: my_net
+    external: true
+  resolver-cache:
+    internal: true
+
+volumes:
+  kubo-data:

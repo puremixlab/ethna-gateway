@@ -1,0 +1,170 @@
+export const gatewayDomain = "ethna.me";
+export const gatewayOrigin = `https://${gatewayDomain}`;
+export const assetVersion = "v4";
+export const fontPath = `/_ethna/${assetVersion}/bricolage.woff2`;
+
+export function escapeHtml(value) {
+    const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return String(value ?? "").replace(/[&<>"']/g, (character) => entities[character]);
+}
+
+export function languageFor(request, url, fallback = "en") {
+    const selected = url?.searchParams?.get("lang");
+    if (selected === "en" || selected === "zh") {
+        return selected;
+    }
+    const header = request?.headers?.get("Accept-Language")?.trim() ?? "";
+    if (/^zh(?:\b|-)/i.test(header)) {
+        return "zh";
+    }
+    return header ? "en" : fallback;
+}
+
+// The brand mark: "ethna" + a blue square standing in for the dot + "me".
+export function brandHtml(href) {
+    return `<a class="mark" href="${href}">ethna<i aria-hidden="true"></i><span class="sr-only">.</span>me</a>`;
+}
+
+export function langSwitchHtml(language, zhHref, enHref) {
+    const current = (code) => (language === code ? ' aria-current="true"' : "");
+    return `<span class="lang"><a lang="zh-CN" href="${zhHref}"${current("zh")}>中</a><span aria-hidden="true">/</span><a lang="en" href="${enHref}"${current("en")}>EN</a></span>`;
+}
+
+export function baseCss(fontUrl) {
+    return `@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("${fontUrl}") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+}
+:root {
+    color-scheme: light;
+    --paper: #eeede7;
+    --paper-2: #e3e1d7;
+    --white: #fbfaf6;
+    --ink: #121211;
+    --soft: #57564f;
+    --hair: rgba(18, 18, 17, 0.17);
+    --accent: #c84b24;
+    --accent-deep: #9e3716;
+    --alert: #a62614;
+    --display: "Bricolage Grotesque", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --text: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.62 var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+code { font-family: var(--mono); }
+.wrap { width: min(76rem, 100% - 3rem); margin-inline: auto; }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.bar { }
+.bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 3.5rem;
+}
+.mark {
+    display: inline-flex;
+    align-items: baseline;
+    font: 800 1.35rem/1 var(--display);
+    letter-spacing: -0.045em;
+    text-decoration: none;
+}
+.mark:hover { color: var(--ink); }
+.mark i {
+    display: inline-block;
+    width: 0.19em;
+    height: 0.19em;
+    margin: 0 0.05em;
+    background: var(--ink);
+}
+.bar nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); font-size: 0.92rem; }
+.bar nav > a { text-decoration: none; }
+.lang { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--soft); font: 500 0.88rem/1 var(--mono); }
+.lang a { display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: 0.15rem; text-decoration: none; }
+.lang a[aria-current] { color: var(--ink); font-weight: 700; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms linear;
+}
+.btn:hover { background: var(--accent); color: var(--white); }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+
+.field {
+    display: flex;
+    align-items: stretch;
+    border: 2px solid var(--ink);
+    background: var(--white);
+}
+.field:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field.is-invalid { border-color: var(--alert); }
+.field input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font: 500 1.12rem/1.3 var(--mono);
+}
+.field input:focus { outline: none; }
+.field input::placeholder { color: #8c8a82; opacity: 1; }
+.field .btn { min-height: auto; padding-inline: 1.6rem; }
+.field-label { display: block; margin-bottom: 0.5rem; font: 500 0.82rem/1.4 var(--mono); }
+
+.yes, .no { font: 500 0.82rem/1.4 var(--mono); white-space: nowrap; }
+.yes::before {
+    content: "✓ ";
+    color: var(--ink);
+    font-weight: 700;
+}
+.no { color: var(--soft); }
+.no::before { content: "— "; }
+
+@media (max-width: 34rem) {
+    .wrap { width: calc(100% - 2rem); }
+    .field { flex-direction: column; }
+    .field .btn { min-height: 3rem; }
+}`;
+}

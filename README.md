@@ -1,0 +1,68 @@
+# ethna.me 公共网关
+
+`<name>.ethna.me` 对应 `<name>.eth`。Kubo 使用自建的 `dns.ethna.me` 查询 ENS 网站记录，并根据结果获取 IPFS 或 IPNS 内容。Nginx 保留站内路径，Cloudflare 提供公网 HTTPS。
+
+`https://ethna.me/ipns/<IPNS 名称>/` 可以直接访问原始 IPNS，`https://ethna.me/ipns/puremix.eth/` 使用 ENS 解析。首页、文章和文件都可以从这个入口打开。打开页面或点击站内链接时，地址栏保留 `ethna.me/ipns/…`，文件路径和查询参数也会传给站点。页面的相对资源地址以该站点的子域为基准解析。
+
+同一个根域上的路径页面使用浏览器沙盒隔离，页面无法使用同源存储和 Service Worker。需要这些功能的站点可通过各自的子域访问。
+
+## 通过 Kinpin 提供固定版本
+
+公共网关可以独立解析公开的 ENS 记录。把一个 `.eth` 站点登记到 Kinpin 后，可以在 [Kinpin 站点设置](https://pin.ethna.me/settings) 启用「通过公共网关提供已核验版本」。例如 `puremix.eth` 的读者继续使用 `puremix.ethna.me`，Kinpin 从服务器上的已固定数据提供站点。
+
+Nginx 会先向 Kinpin 查询对应 `.eth` 站点。设置已开启，且最新的 ENS 内容记录仍指向快照来源时，Kinpin 返回核验过的版本。其他请求沿用原有的 Kubo 解析流程。这个入口由通用配置提供，每个站点通过自己的设置启用。[Kinpin API](../kinpage-hosting/API.md#公共网关设置)
+
+## 首页
+
+[ethna.me 首页](https://ethna.me/)由现有网关 Worker 提供。页面按浏览器语言选择中文或英文，也能手动切换。首屏以 Puremix 演示从 ENS 名称到网关地址的转换，下方提供两种真实访问入口。输入单级 `.eth` 名称会打开对应站点子域，输入原生 IPNS 名称或以 `/ipns/` 开头的地址会打开根域路径。表单通过 HTTP 跳转打开站点，关闭 JavaScript 时也能使用。
+
+更新首页时，用 Cloudflare 的 [Worker 内容更新接口](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/content/methods/update/)上传下面的模块。主模块是 `geo-worker.mjs`。在项目目录运行 `node --test homepage/home.test.mjs` 可以检查页面语言、地址转换和静态资源路由。
+
+| 文件 | 上传类型 |
+| --- | --- |
+| `geo-worker.mjs`、`ipns-route.mjs`、`homepage/theme.mjs`、`homepage/home.mjs`、`homepage/error-page.mjs` | `application/javascript+module` |
+| `homepage/home.css`、`homepage/home.js` | `text/plain` |
+| `homepage/bricolage.woff2` | `application/octet-stream` |
+
+## 自建 DNSLink 解析
+
+`https://dns.ethna.me/dns-query` 使用 eth.limo 开源的 `dweb-proxy-api`，通过以太坊 RPC 读取 ENS 的 `contenthash`。解析器用 Redis 缓存结果，DNSLink TXT 的有效期为 300 秒。默认 RPC 是 `ethereum.publicnode.com`，可以通过 Compose 环境变量 `ETHNA_ETH_RPC_ENDPOINT` 指定其他地址。 [开源解析器配置](https://github.com/ethlimo/dweb-proxy-api/blob/main/local_gateway/docker-compose.yml)
+
+Kubo 用二进制 DNS `POST` 查询。浏览器或 `curl` 可通过 `GET` 查看 JSON 结果。
+
+```bash
+curl -fsS 'https://dns.ethna.me/dns-query?name=_dnslink.puremix.eth&type=TXT'
+```
+
+Nginx 将 `dns.ethna.me` 的 `/dns-query` 转给解析器，稳态上限为每秒 15 个请求，突发额度为 30。解析器和 Redis 都没有映射宿主机端口。
+
+## 部署
+
+- 服务器项目目录为 `/home/ubuntu/app/ethna-gateway`。Docker Compose 使用现有 Nginx 所在的 `my_net`，Kubo 的可写 RPC 仅监听容器的回环地址。
+- `ethna.me.conf` 安装在 `/home/ubuntu/app/nginx/conf.d/`。通配源站证书保存在现有的 `nginx/ssl/` 目录。
+- Cloudflare 使用开启代理的 `ethna.me` 和 `*.ethna.me` A 记录以及 Full (strict) 模式。站点可通过根域的 `/ipns/` 路径或单级子域访问。原始 IPNS 的子域使用 Kubo 规范化后的 IPNS 名称。
+- 首次部署时先运行 `docker compose up -d ens-resolver`，再安装 Nginx 配置并执行 `docker exec nginx nginx -t`。平滑重载后验证公网 DNSLink，再启动 Kubo。
+- Kubo 按需获取并缓存内容，缓存会被回收。长期离线访问仍需要在线节点固定站点内容，并维持 IPNS 记录有效。
+
+## 地区访问
+
+- Cloudflare Worker `ethna-geo-gateway` 绑定 `ethna.me/*` 与 `*.ethna.me/*`，对 Cloudflare 归类为 `CN` 的请求返回带连接信息的中文 403。
+- Worker 使用 `ETHNA_ORIGIN_TOKEN` 验证回源请求。Nginx 在 `/home/ubuntu/app/nginx/ssl/ethna-origin-access.map` 中用 `~^<密钥>$ 1;` 匹配整个请求头。该文件权限为 `0600`，修改密钥时应同步更新两处。
+- 根域请求和 `CN` 子域请求会绕过 Cloudflare CDN 缓存。Worker 若未运行，访问仍需通过 Nginx 的回源验证。
+- 如需恢复 `/ipns/` 入口跳转到站点子域的行为，将 Worker 切回此前使用跳转的版本。若要彻底下线 `/ipns/` 入口，移除为根域新增的 DNS 记录、Worker 路由和缓存规则，再恢复启用该入口前的 Kubo 和 Nginx 配置。验证 `puremix.ethna.me` 仍可访问。
+
+在服务器上可用以下命令检查服务。
+
+```bash
+cd /home/ubuntu/app/ethna-gateway
+docker compose ps
+docker compose exec -T kubo ipfs config --json DNS.Resolvers
+docker compose exec -T kubo ipfs name resolve --recursive=false /ipns/puremix.eth
+docker compose exec -T kubo ipfs name resolve /ipns/puremix.eth
+curl -fsSI https://puremix.ethna.me/
+curl -fsSI https://ethna.me/ipns/puremix.eth/
+```
+
+如需恢复第三方 ENS 解析，把 `configure-kubo.sh` 中 `eth.` 的地址改回 `https://dns.eth.limo/dns-query`，运行 `docker compose up -d --no-deps --force-recreate kubo`，然后再次检查 ENS 名称解析。
+
+如需下线，移除 Cloudflare 的根域和通配网关记录，将 `ethna.me.conf` 移出 Nginx 的 `*.conf` 加载范围，运行 `docker exec nginx nginx -t` 并在检查成功后平滑重载。最后在项目目录运行 `docker compose stop`，可保留节点数据。

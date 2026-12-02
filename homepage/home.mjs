@@ -52,7 +52,7 @@ const copy = {
         aName: "站点子域",
         aText: "独立 HTTPS 域名，支持完整登录态与本地存储。",
         bName: "/ipns/ 路径",
-        bText: "访问与站内跳转都保留 /ipns/puremix.eth/ 路径，沙盒隔离。",
+        bText: "访问与站内跳转都保留 /ipns/puremix.eth 路径，沙盒隔离。",
         barShows: "地址栏",
         accepts: "支持",
         aBar: "puremix.ethna.me/…",
@@ -139,7 +139,7 @@ const copy = {
         aName: "Site subdomain",
         aText: "Dedicated HTTPS origin with full storage and Service Workers.",
         bName: "/ipns/ path",
-        bText: "Keeps /ipns/puremix.eth/ in the address bar as you browse; sandboxed.",
+        bText: "Keeps /ipns/puremix.eth in the address bar as you browse. Pages are sandboxed.",
         barShows: "Address bar",
         accepts: "Accepts",
         aBar: "puremix.ethna.me/…",
@@ -245,7 +245,7 @@ function markup(url, language, invalidInput) {
     <link rel="preload" href="${fontPath}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${stylePath}">
     ${iconLinks()}
-    <script src="${scriptPath}" defer></script>
+    <script src="${scriptPath}?v=2" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">${t.skip}</a>
@@ -276,12 +276,12 @@ function markup(url, language, invalidInput) {
                     ${invalid ? `<p id="address-error" class="form-error" role="alert"><strong>${t.invalidTitle}</strong> ${t.invalid}</p>` : ""}
                     <p class="preview" data-preview data-ok="${t.willOpen}" data-bad="${t.cannotOpen}" data-hint="${escapeHtml(t.invalidHint)}" aria-live="polite">
                         <span class="preview-k" data-preview-k>${t.willOpen}</span>
-                        <span class="preview-v" data-preview-v>https://puremix.eth<span class="na">na.me</span>/</span>
+                        <span class="preview-v" data-preview-v>https://puremix.eth<span class="na">na.me</span></span>
                     </p>
                 </form>
                 <p class="examples">${t.examples}
                     <a href="${exampleSite}">puremix.ethna.me</a>
-                    <a href="${examplePath}">ethna.me/ipns/puremix.eth/</a>
+                    <a href="${examplePath}">ethna.me/ipns/puremix.eth</a>
                 </p>
             </div>
 
@@ -339,7 +339,7 @@ function markup(url, language, invalidInput) {
                         <li class="route" data-reveal>
                             <span class="route-key" aria-hidden="true">B</span>
                             <div class="route-main">
-                                <a class="route-url" href="${examplePath}">ethna.me/ipns/puremix.eth/</a>
+                                <a class="route-url" href="${examplePath}">ethna.me/ipns/puremix.eth</a>
                                 <h3>${t.bName}</h3>
                                 <p>${t.bText}</p>
                             </div>
@@ -349,7 +349,7 @@ function markup(url, language, invalidInput) {
                             </dl>
                         </li>
                     </ol>
-                    <p class="native">${t.native}<a href="${exampleIpns}"><code>ethna.me/ipns/${ipnsShort}/</code></a></p>
+                    <p class="native">${t.native}<a href="${exampleIpns}"><code>ethna.me/ipns/${ipnsShort}</code></a></p>
                 </div>
             </div>
         </section>
@@ -472,7 +472,7 @@ function markup(url, language, invalidInput) {
                     <h3>${t.footColLive}</h3>
                     <ul>
                         <li><a href="${exampleSite}">puremix.ethna.me</a></li>
-                        <li><a href="${examplePath}">/ipns/puremix.eth/</a></li>
+                        <li><a href="${examplePath}">/ipns/puremix.eth</a></li>
                         <li><a href="${exampleIpns}">${t.footNative}</a></li>
                     </ul>
                 </div>

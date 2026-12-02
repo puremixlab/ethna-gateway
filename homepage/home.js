@@ -85,7 +85,7 @@ function syncEquation(target, animate) {
     } else {
         eqA.textContent = target.name;
         eqB.replaceChildren(naSpan("ethna.me/ipns/"));
-        eqC.replaceChildren(naSpan("ethna.me/ipns/"), `${target.name}/`);
+        eqC.replaceChildren(naSpan("ethna.me/ipns/"), target.name);
         eqNa.textContent = eq.dataset.ipnsA;
         eqNb.textContent = eq.dataset.ipnsB;
         eqNc.textContent = eq.dataset.ipnsC;
@@ -114,7 +114,8 @@ if (preview && input) {
             const na = document.createElement("span");
             na.className = "na";
             na.textContent = target.na;
-            value.replaceChildren(target.before, na, target.after);
+            const displayTail = target.after.replace(/^([^?#]*)\/(?=[?#]|$)/, "$1");
+            value.replaceChildren(target.before, na, displayTail);
             const eqKey = `${target.mode}:${target.name}`;
             if (eqKey !== lastEqKey) {
                 lastEqKey = eqKey;

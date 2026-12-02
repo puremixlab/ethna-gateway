@@ -29,13 +29,15 @@ test("serves both localized homepages and accepts HEAD", async () => {
     const html = await chinese.text();
     assert.match(html, /ENS 与 IPNS 的<span class="h1-key">公共网关<\/span>/);
     assert.match(html, /puremix\.eth 加上 na\.me，得到浏览器地址 puremix\.ethna\.me/);
-    assert.match(html, /href="https:\/\/puremix\.ethna\.me\//);
-    assert.match(html, /href="https:\/\/ethna\.me\/ipns\/puremix\.eth\//);
-    assert.match(html, /保留 \/ipns\/puremix\.eth\/ 路径/);
+    assert.match(html, /href="https:\/\/puremix\.ethna\.me\/">puremix\.ethna\.me<\/a>/);
+    assert.match(html, /href="https:\/\/ethna\.me\/ipns\/puremix\.eth\/">ethna\.me\/ipns\/puremix\.eth<\/a>/);
+    assert.match(html, /保留 \/ipns\/puremix\.eth 路径/);
 
     const english = request("/?lang=en", { headers: { "Accept-Language": "zh" } });
     assert.equal(english.headers.get("Content-Language"), "en");
-    assert.match(await english.text(), /Public gateway for <span class="h1-key">ENS & IPNS<\/span>/);
+    const englishHtml = await english.text();
+    assert.match(englishHtml, /Public gateway for <span class="h1-key">ENS & IPNS<\/span>/);
+    assert.match(englishHtml, /Keeps \/ipns\/puremix\.eth in the address bar/);
     assert.equal(request("/", { method: "HEAD" }).body, null);
 });
 

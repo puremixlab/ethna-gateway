@@ -1,7 +1,12 @@
 export const gatewayDomain = "ethna.me";
 export const gatewayOrigin = `https://${gatewayDomain}`;
-export const assetVersion = "v4";
+export const assetVersion = "v6";
 export const fontPath = `/_ethna/${assetVersion}/bricolage.woff2`;
+export const logoPath = `/_ethna/${assetVersion}/logo.svg`;
+export const shareImagePath = `/_ethna/${assetVersion}/social.png`;
+export const faviconPath = "/favicon.png";
+export const faviconIcoPath = "/favicon.ico";
+export const appleTouchIconPath = "/apple-touch-icon.png";
 
 export function escapeHtml(value) {
     const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -20,9 +25,14 @@ export function languageFor(request, url, fallback = "en") {
     return header ? "en" : fallback;
 }
 
-// The brand mark: "ethna" + a blue square standing in for the dot + "me".
-export function brandHtml(href) {
-    return `<a class="mark" href="${href}">ethna<i aria-hidden="true"></i><span class="sr-only">.</span>me</a>`;
+export function brandHtml(href, assetOrigin = "") {
+    return `<a class="mark" href="${href}"><img src="${assetOrigin}${logoPath}" width="276" height="64" alt="ethna.me"></a>`;
+}
+
+export function iconLinks(assetOrigin = "") {
+    return `<link rel="icon" href="${assetOrigin}${faviconPath}" type="image/png" sizes="96x96">
+    <link rel="icon" href="${assetOrigin}${faviconIcoPath}" type="image/x-icon" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="${assetOrigin}${appleTouchIconPath}" sizes="180x180">`;
 }
 
 export function langSwitchHtml(language, zhHref, enHref) {
@@ -91,18 +101,14 @@ code { font-family: var(--mono); }
 }
 .mark {
     display: inline-flex;
-    align-items: baseline;
-    font: 800 1.35rem/1 var(--display);
-    letter-spacing: -0.045em;
+    align-items: center;
+    flex: none;
     text-decoration: none;
 }
-.mark:hover { color: var(--ink); }
-.mark i {
-    display: inline-block;
-    width: 0.19em;
-    height: 0.19em;
-    margin: 0 0.05em;
-    background: var(--ink);
+.mark img {
+    display: block;
+    width: auto;
+    height: 2rem;
 }
 .bar nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); font-size: 0.92rem; }
 .bar nav > a { text-decoration: none; }

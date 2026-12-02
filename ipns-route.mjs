@@ -136,6 +136,7 @@ async function serveSite(request, url, root, label, path, query, originToken) {
     response.headers.set("X-Content-Type-Options", "nosniff");
     response.headers.set("Referrer-Policy", "no-referrer");
     response.headers.set("Cache-Control", "private, no-store");
+    response.headers.append("X-Robots-Tag", "noindex");
 
     const location = response.headers.get("Location");
     if (location && [301, 302, 303, 307, 308].includes(response.status)) {

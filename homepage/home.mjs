@@ -1,7 +1,9 @@
 import { ensName, ipnsName } from "../ipns-route.mjs";
 import {
-    assetVersion, baseCss, brandHtml, escapeHtml, fontPath, gatewayDomain, gatewayOrigin, langSwitchHtml, languageFor,
+    appleTouchIconPath, assetVersion, baseCss, brandHtml, escapeHtml, faviconIcoPath, faviconPath, fontPath,
+    gatewayDomain, gatewayOrigin, iconLinks, langSwitchHtml, languageFor, logoPath, shareImagePath,
 } from "./theme.mjs";
+import { crawlerResources, indexMetadata } from "./seo.mjs";
 
 const origin = gatewayOrigin;
 const stylePath = `/_ethna/${assetVersion}/home.css`;
@@ -17,7 +19,7 @@ const copy = {
     zh: {
         lang: "zh-CN",
         title: "ethna.me · ENS 与 IPNS 公共网关",
-        description: "输入 .eth 或 IPNS 地址，在浏览器直接打开对应网站。",
+        description: "在浏览器通过 HTTPS 打开 .eth 网站或原生 IPNS 地址。支持 ENS 解析、DNSLink 查询和保留 /ipns/ 路径。",
         skip: "跳到正文",
         nav: "主导航",
         navRoutes: "访问方式",
@@ -104,7 +106,7 @@ const copy = {
     en: {
         lang: "en",
         title: "ethna.me · Public ENS & IPNS gateway",
-        description: "Enter a .eth or IPNS address to open its website directly in your browser.",
+        description: "Open ENS .eth websites and native IPNS addresses over HTTPS. Look up DNSLink records or keep the /ipns/ path in your browser.",
         skip: "Skip to content",
         nav: "Main navigation",
         navRoutes: "Routes",
@@ -218,7 +220,7 @@ function mark([ok, text]) {
     return `<span class="${ok ? "yes" : "no"}">${text}</span>`;
 }
 
-function markup(language, invalidInput) {
+function markup(url, language, invalidInput) {
     const t = copy[language];
     const invalid = invalidInput !== null;
     const inputValue = invalid ? escapeHtml(invalidInput.slice(0, 2048)) : "";
@@ -238,11 +240,11 @@ function markup(language, invalidInput) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="${escapeHtml(t.description)}">
     <meta name="theme-color" content="#eeede7">
-    <title>${t.title}</title>
-    <link rel="canonical" href="${origin}/">
+    <title>${escapeHtml(t.title)}</title>
+    ${invalid ? '<meta name="robots" content="noindex">' : indexMetadata(url, language, t)}
     <link rel="preload" href="${fontPath}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${stylePath}">
-    <link rel="icon" href="data:,">
+    ${iconLinks()}
     <script src="${scriptPath}" defer></script>
 </head>
 <body>
@@ -550,11 +552,17 @@ export async function lookupDnslink(request, url, originToken) {
     }
 }
 
-export function createHomepage(stylesheet, script, font) {
+export function createHomepage(stylesheet, script, font, brand) {
     const assets = new Map([
         [stylePath, { body: `${baseCss(fontPath)}\n${stylesheet}`, type: "text/css; charset=utf-8" }],
         [scriptPath, { body: script, type: "text/javascript; charset=utf-8" }],
         [fontPath, { body: font, type: "font/woff2", cors: true }],
+        [logoPath, { body: brand.logo, type: "image/svg+xml" }],
+        [shareImagePath, { body: brand.social, type: "image/png" }],
+        [faviconPath, { body: brand.favicon, type: "image/png" }],
+        [faviconIcoPath, { body: brand.ico, type: "image/x-icon" }],
+        [appleTouchIconPath, { body: brand.apple, type: "image/png" }],
+        ...crawlerResources,
     ]);
     return (request, url) => {
         const asset = assets.get(url.pathname);
@@ -588,13 +596,13 @@ export function createHomepage(stylesheet, script, font) {
             return new Response(null, { status: 303, headers: { ...headers, Location: target.href } });
         }
         const language = languageFor(request, url);
-        return new Response(head ? null : markup(language, input), {
+        return new Response(head ? null : markup(url, language, input), {
             status: input === null ? 200 : 400,
             headers: {
                 ...headers,
                 "Content-Type": "text/html; charset=utf-8",
                 "Content-Language": copy[language].lang,
-                "Content-Security-Policy": "default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; img-src data:; form-action 'self' https://*.ethna.me; base-uri 'none'; frame-ancestors 'none'",
+                "Content-Security-Policy": "default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'self' https://*.ethna.me; base-uri 'none'; frame-ancestors 'none'",
                 "Vary": "Accept-Language",
             },
         });

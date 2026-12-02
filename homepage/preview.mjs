@@ -14,7 +14,14 @@ setAssetOrigin(`http://127.0.0.1:${port}`);
 const css = readFileSync(join(dir, "home.css"), "utf8");
 const script = readFileSync(join(dir, "home.js"), "utf8");
 const font = readFileSync(join(dir, "bricolage.woff2"));
-const serveHomepage = createHomepage(css, script, font);
+const brand = {
+    logo: readFileSync(join(dir, "brand", "logo.svg"), "utf8"),
+    favicon: readFileSync(join(dir, "brand", "favicon.png")),
+    ico: readFileSync(join(dir, "brand", "favicon.ico")),
+    apple: readFileSync(join(dir, "brand", "apple-touch-icon.png")),
+    social: readFileSync(join(dir, "brand", "social.png")),
+};
+const serveHomepage = createHomepage(css, script, font, brand);
 
 const previewErrors = {
     "invalid-address": {

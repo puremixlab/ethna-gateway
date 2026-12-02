@@ -1,5 +1,5 @@
 import {
-    baseCss, brandHtml, escapeHtml, fontPath, gatewayDomain, gatewayOrigin, langSwitchHtml, languageFor,
+    baseCss, brandHtml, escapeHtml, fontPath, gatewayDomain, gatewayOrigin, iconLinks, langSwitchHtml, languageFor,
 } from "./theme.mjs";
 
 export { gatewayDomain };
@@ -284,13 +284,13 @@ export function renderErrorPage(request, url, options) {
     <meta name="theme-color" content="#eeede7">
     <meta name="robots" content="noindex">
     <title>${status} · ${escapeHtml(k.title)} · ethna.me</title>
-    <link rel="icon" href="data:,">
+    ${iconLinks(assetOrigin)}
     <style>${baseCss(assetOrigin + fontPath)}${errorCss}</style>
 </head>
 <body>
     <header class="bar">
         <div class="wrap bar-inner">
-            ${brandHtml(home)}
+            ${brandHtml(home, assetOrigin)}
             <nav aria-label="${t.home}">
                 <a href="${home}">${t.home}</a>
                 ${langSwitchHtml(language, langHref(url, "zh"), langHref(url, "en"))}
@@ -321,7 +321,7 @@ export function renderErrorPage(request, url, options) {
             "Content-Type": "text/html; charset=utf-8",
             "Content-Language": t.lang,
             "Cache-Control": "private, no-store",
-            "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; font-src ${assetOrigin}; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action ${gatewayOrigin}`,
+            "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; font-src ${assetOrigin}; img-src ${assetOrigin}; base-uri 'none'; frame-ancestors 'none'; form-action ${gatewayOrigin}`,
             "Referrer-Policy": "no-referrer",
             "X-Content-Type-Options": "nosniff",
             "Vary": "Accept-Language",

@@ -20,9 +20,15 @@ Nginx 会先向 Kinpin 查询对应 `.eth` 站点。设置已开启，且最新�
 
 | 文件 | 上传类型 |
 | --- | --- |
-| `geo-worker.mjs`、`ipns-route.mjs`、`homepage/theme.mjs`、`homepage/home.mjs`、`homepage/error-page.mjs` | `application/javascript+module` |
-| `homepage/home.css`、`homepage/home.js` | `text/plain` |
-| `homepage/bricolage.woff2` | `application/octet-stream` |
+| `geo-worker.mjs`、`ipns-route.mjs`、`homepage/theme.mjs`、`homepage/home.mjs`、`homepage/error-page.mjs`、`homepage/seo.mjs` | `application/javascript+module` |
+| `homepage/home.css`、`homepage/home.js`、`homepage/brand/logo.svg` | `text/plain` |
+| `homepage/bricolage.woff2`、`homepage/brand/favicon.png`、`homepage/brand/favicon.ico`、`homepage/brand/apple-touch-icon.png`、`homepage/brand/social.png` | `application/octet-stream` |
+
+### 品牌与搜索
+
+字标沿用项目的 Bricolage Grotesque 字体并转为曲线。首页和网关提示页共用图标，分享卡片为 1200 × 630 PNG。[品牌文件](homepage/brand/) · [字体许可证](homepage/OFL-Bricolage-Grotesque.txt)
+
+首页以根域为默认入口。`/?lang=en` 和 `/?lang=zh` 有各自的 canonical、语言标记和分享文案。`/sitemap.xml` 列出这三个入口，`/robots.txt` 指向站点地图。根域的 `/ipns/` 镜像带有 `X-Robots-Tag: noindex`，站点发布者通过各自的子域提供页面和相应的搜索元数据。
 
 ## 自建 DNSLink 解析
 

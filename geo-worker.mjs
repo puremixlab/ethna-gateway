@@ -4,8 +4,13 @@ import { classifyGatewayError, renderErrorPage, wantsHtml } from "./homepage/err
 import homepageStyle from "./homepage/home.css";
 import homepageScript from "./homepage/home.js";
 import displayFont from "./homepage/bricolage.woff2";
+import logo from "./homepage/brand/logo.svg";
+import favicon from "./homepage/brand/favicon.png";
+import ico from "./homepage/brand/favicon.ico";
+import apple from "./homepage/brand/apple-touch-icon.png";
+import social from "./homepage/brand/social.png";
 
-const serveHomepage = createHomepage(homepageStyle, homepageScript, displayFont);
+const serveHomepage = createHomepage(homepageStyle, homepageScript, displayFont, { logo, favicon, ico, apple, social });
 
 function isGatewayErrorResponse(response) {
     const { status } = response;
@@ -28,8 +33,8 @@ export default {
             return new Response(null, { status: 404 });
         }
 
-        // Static assets (font, stylesheet) are also used by error pages, including the region notice.
-        if (hostname === gatewayDomain && url.pathname.startsWith("/_ethna/")) {
+        // Error pages and crawlers use the root domain's public assets.
+        if (hostname === gatewayDomain && url.pathname !== "/") {
             const asset = serveHomepage(request, url);
             if (asset) {
                 return asset;

@@ -201,6 +201,18 @@ if (preview && input) {
     render(false);
 }
 
+// 1c. Center & focus the address input when clicking "#site-address" links
+if (input) {
+    for (const link of document.querySelectorAll('a[href="#site-address"]')) {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const target = input.closest(".limo-field") || input;
+            target.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "center" });
+            input.focus({ preventScroll: true });
+        });
+    }
+}
+
 // 1b. Equation entrance & replay
 const replay = document.querySelector("[data-replay]");
 if (eq) {

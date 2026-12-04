@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="实时 DNSLink 探测 · 等距蓝图">
+  <title>实时 DNSLink 探测 · 等距蓝图</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="var(--peach, #f7cbb2)" d="m4 21 23-11 14 8v9L18 39 4 31Z"/>
+  <path fill="var(--paper, #fff)" d="m4 21 23-11 14 8-23 12z"/>
+  <path d="M18 30v9m-8-18 10-5m-5 8 6-3m3 11 9-4.5"/>
+  <path fill="var(--mint, #c3efd7)" d="m34 28 10 9v3l-3 2-10-10z"/>
+  <path fill="var(--mint, #c3efd7)" d="M40 19v3c0 6-9 9-15 6-3-1.5-4.5-3.5-4.5-6v-3Z"/>
+  <ellipse cx="30.25" cy="19" rx="9.75" ry="6" fill="var(--paper, #fff)"/>
+  <path d="m27 20 4-2m-1 4 4-2"/>
+  </g>
+</svg>

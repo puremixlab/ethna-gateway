@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="统一错误引导 · 硬阴影贴纸">
+  <title>统一错误引导 · 硬阴影贴纸</title>
+  <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+  <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--peach, #f7cbb2)" stroke="currentColor" stroke-width="1.5"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8.5" y="12" width="28.5" height="22" rx="2.5" fill="var(--paper, #fff)"/>
+  <path d="M9 18h27m-23-3h.1m4 0h.1m-4 8 3 3-3 3m5 0h3"/>
+  <path d="M25 26h7m-3-3 3 3-3 3"/>
+  <circle cx="34" cy="12" r="2.6" fill="var(--mint, #c3efd7)"/>
+  </g>
+</svg>

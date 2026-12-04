@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="多级子域兼容 · 复古终端">
+  <title>多级子域兼容 · 复古终端</title>
+  <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+  <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+  <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+  <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11 13v20m0-10h6m-6 10h13m-7-10v5m0 0h7"/>
+  <path fill="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke="none" d="M10 10h17l3 3h4v5H10Z"/>
+  <path d="M17 21h15l2 2h4v4H17Zm7 10h9l2 2h3v4H24Z"/>
+  </g>
+</svg>

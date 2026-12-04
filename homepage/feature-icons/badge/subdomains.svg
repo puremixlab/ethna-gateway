@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="多级子域兼容 · 硬阴影贴纸">
+  <title>多级子域兼容 · 硬阴影贴纸</title>
+  <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+  <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--peach, #f7cbb2)" stroke="currentColor" stroke-width="1.5"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M23 16v6m-10 4v-4h20v4m-20 5v3m20-3v3"/>
+  <rect x="18" y="9" width="10" height="7" rx="1" fill="var(--paper, #fff)"/>
+  <rect x="8" y="26" width="10" height="6" rx="1" fill="var(--mint, #c3efd7)"/>
+  <rect x="28" y="26" width="10" height="6" rx="1" fill="var(--mint, #c3efd7)"/>
+  <path d="M10 36h6m14 0h6"/>
+  </g>
+</svg>

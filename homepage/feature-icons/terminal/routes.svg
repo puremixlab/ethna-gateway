@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="三种访问入口 · 复古终端">
+  <title>三种访问入口 · 复古终端</title>
+  <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+  <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+  <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+  <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 24h8m0 0V13h8m-8 11h8m-8 0v11h8"/>
+  <rect x="10" y="21" width="6" height="6" fill="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke="none"/>
+  <rect x="32" y="10" width="6" height="6"/>
+  <rect x="32" y="21" width="6" height="6"/>
+  <rect x="32" y="32" width="6" height="6"/>
+  </g>
+</svg>

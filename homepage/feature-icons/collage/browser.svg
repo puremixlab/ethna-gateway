@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="免插件直接打开 · 双色几何拼贴">
+  <title>免插件直接打开 · 双色几何拼贴</title>
+  <rect x="17" y="14" width="27" height="27" fill="var(--peach, #f7cbb2)"/>
+  <path fill="var(--mint, #c3efd7)" d="M3 8h34v28H3z"/>
+  <path fill="currentColor" d="M3 8h34v9H3z"/>
+  <circle cx="8" cy="12.5" r="1.5" fill="var(--paper, #fff)"/>
+  <circle cx="13.5" cy="12.5" r="1.5" fill="var(--paper, #fff)"/>
+  <path fill="currentColor" d="m24 15-12 15h10l-2 10 16-19H25l3-6z"/>
+</svg>

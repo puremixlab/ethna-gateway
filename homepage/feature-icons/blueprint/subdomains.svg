@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="多级子域兼容 · 等距蓝图">
+  <title>多级子域兼容 · 等距蓝图</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="var(--peach, #f7cbb2)" d="m4 32 19-10 21 10v4L24 46 4 36z"/>
+  <path fill="var(--paper, #fff)" d="m4 32 19-10 21 10-20 10z"/>
+  <path fill="var(--peach, #f7cbb2)" d="m9 23 14-8 16 8v4l-15 8-15-8z"/>
+  <path fill="var(--paper, #fff)" d="m9 23 14-8 16 8-15 8z"/>
+  <path fill="var(--mint, #c3efd7)" d="m15 14 8-5 10 5v4l-9 5-9-5z"/>
+  <path fill="var(--paper, #fff)" d="m15 14 8-5 10 5-9 5z"/>
+  <path d="M24 19v4m0 8v4m0 7v4m-15-9 4 2m16-1 7-3.5m-7-5.5 5-2.5"/>
+  <path opacity=".45" d="m23 5 2-1m-16 7 2-1m26 1 2 1"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="三种访问入口 · 等距蓝图">
+  <title>三种访问入口 · 等距蓝图</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="var(--peach, #f7cbb2)" d="m3 29 21-13 21 10v5L24 44 3 34z"/>
+  <path fill="var(--paper, #fff)" d="m3 29 21-13 21 10-21 13z"/>
+  <path d="M24 39v5m-12-15 10-6 5 2.5m-5-2.5 2-4m-2 4 10 7"/>
+  <path fill="var(--mint, #c3efd7)" d="m7 27 5-3 5 2.5v4l-5 3-5-2.5zm12-10 5-3 5 2.5v4l-5 3-5-2.5zm8 6 5-3 5 2.5v4l-5 3-5-2.5zm6 7 5-3 5 2.5v4l-5 3-5-2.5z"/>
+  <path d="m7 27 5 2.5 5-3m-5 3v4m7-16.5 5 2.5 5-3m-5 3v4m3-.5 5 2.5 5-3m-5 3v4m1 1 5 2.5 5-3m-5 3v4"/>
+  </g>
+</svg>

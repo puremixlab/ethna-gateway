@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="独立域名隔离 · 复古终端">
+  <title>独立域名隔离 · 复古终端</title>
+  <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+  <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+  <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+  <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="10" width="28" height="28" stroke-dasharray="3 3" opacity=".75"/>
+  <path d="M19 23v-4a5 5 0 0 1 10 0v4"/>
+  <rect x="16" y="23" width="16" height="11" rx="1"/>
+  <path stroke="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke-width="2.7" d="M24 27v3.5"/>
+  </g>
+</svg>

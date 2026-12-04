@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="统一错误引导 · 双色几何拼贴">
+  <title>统一错误引导 · 双色几何拼贴</title>
+  <path fill="var(--peach, #f7cbb2)" d="M15 10h20v7h10v25H15z"/>
+  <path fill="currentColor" d="M3 6h36v27H3z"/>
+  <path fill="var(--mint, #c3efd7)" d="M3 6h36v7H3z"/>
+  <path fill="currentColor" d="M7 8.5h3v2H7zm5 0h3v2h-3z"/>
+  <path fill="var(--paper, #fff)" d="m10 17 6 5-6 5-2-2 4-3-4-3zm8 8h5v2h-5z"/>
+  <path fill="var(--mint, #c3efd7)" stroke="currentColor" stroke-width="1.5" d="M27 30h8v-5l10 8-10 8v-5h-8z"/>
+</svg>

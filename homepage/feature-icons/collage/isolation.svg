@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="独立域名隔离 · 双色几何拼贴">
+  <title>独立域名隔离 · 双色几何拼贴</title>
+  <path fill="var(--mint, #c3efd7)" d="M4 4h16v5H9v11H4Zm24 0h16v16h-5V9H28ZM4 28h5v11h11v5H4Zm35 0h5v16H28v-5h11Z"/>
+  <path fill="currentColor" d="M15.5 20v-5a8.5 8.5 0 1 1 17 0v5H28v-5a4 4 0 1 0-8 0v5z"/>
+  <rect x="12" y="19" width="24" height="17" fill="var(--peach, #f7cbb2)"/>
+  <circle cx="24" cy="26" r="2.6" fill="currentColor"/>
+  <path fill="currentColor" d="M22.5 26h3v5h-3z"/>
+</svg>

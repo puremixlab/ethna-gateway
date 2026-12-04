@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="统一错误引导 · 等距蓝图">
+  <title>统一错误引导 · 等距蓝图</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="var(--peach, #f7cbb2)" d="M5 13 36 5l6 4v28l-31 8-6-4z"/>
+  <path fill="var(--paper, #fff)" d="M5 13 36 5v28L5 41z"/>
+  <path fill="var(--mint, #c3efd7)" d="M5 13 36 5v7L5 20z"/>
+  <path d="m10 15 1-.25m3-.75 1-.25m21 19.25 6 4m-32-9 4 2-4 4m6-2 5-1.25"/>
+  <path fill="var(--mint, #c3efd7)" d="M21 22.5 28 20.6v-3l6 3.9-6 6.6v-3l-7 1.9Z"/>
+  </g>
+</svg>

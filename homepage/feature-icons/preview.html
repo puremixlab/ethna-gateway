@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-appearance="light" data-palette="mint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首页功能图标 · ethna.me</title>
+  <link rel="icon" href="../brand/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../home.css">
+  <script>
+    if (matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.dataset.appearance = "dark";
+    }
+  </script>
+  <style>
+    @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("../bricolage.woff2") format("woff2");
+        font-weight: 400 800;
+        font-display: swap;
+    }
+    :root {
+        --display: "Bricolage Grotesque", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        --text: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        --mono: "Cascadia Mono", ui-monospace, "Microsoft YaHei", monospace;
+    }
+    :root[data-appearance="light"] {
+        color-scheme: light;
+        --paper: #ffffff;
+        --paper-2: #f4f4f2;
+        --white: #ffffff;
+        --ink: #000000;
+        --soft: #4a4a46;
+        --hair: rgba(0, 0, 0, 0.16);
+        --accent: #111111;
+        --accent-deep: #0b5d3b;
+        --mint: #c3efd7;
+        --mint-band: #c3efd7;
+        --peach: #f7cbb2;
+        --alert: #b42318;
+        --shadow: #000000;
+    }
+    :root[data-appearance="light"][data-palette="terracotta"] {
+        --paper: #faf8f3;
+        --paper-2: #f1ede4;
+        --ink: #121211;
+        --soft: #57544c;
+        --mint: #fbd6c2;
+        --mint-band: #fbd6c2;
+        --peach: #d6ece0;
+        --accent-deep: #9e3716;
+    }
+    :root[data-appearance="light"][data-palette="cobalt"] {
+        --paper: #ffffff;
+        --paper-2: #f2f5fa;
+        --ink: #0f1419;
+        --soft: #4a5562;
+        --mint: #cbe0ff;
+        --mint-band: #cbe0ff;
+        --peach: #ffe4bd;
+        --accent-deep: #1d4ed8;
+    }
+    :root[data-appearance="light"][data-palette="lime"] {
+        --paper: #f7f7f4;
+        --paper-2: #ededeb;
+        --ink: #0c0c0c;
+        --soft: #4e4e48;
+        --mint: #e4f97b;
+        --mint-band: #e4f97b;
+        --peach: #dce6ff;
+        --accent-deep: #4d6b00;
+    }
+    :root[data-appearance="light"][data-palette="lavender"] {
+        --paper: #fcfbf8;
+        --paper-2: #f3f1f7;
+        --ink: #15141a;
+        --soft: #545161;
+        --mint: #dcd6ff;
+        --mint-band: #dcd6ff;
+        --peach: #cdeee0;
+        --accent-deep: #5b45b8;
+    }
+    :root[data-appearance="dark"] {
+        color-scheme: dark;
+        --paper: #101110;
+        --paper-2: #191b19;
+        --white: #161816;
+        --ink: #f3f3ef;
+        --soft: #a8aba6;
+        --hair: rgba(243, 243, 239, 0.18);
+        --accent: #c3efd7;
+        --accent-deep: #8ee3b6;
+        --mint: #246848;
+        --peach: #6e4532;
+        --alert: #f26c5a;
+        --shadow: #000000;
+    }
+    :root[data-appearance="dark"][data-palette="terracotta"] {
+        --mint: color-mix(in srgb, #fbd6c2 31%, var(--paper));
+        --peach: color-mix(in srgb, #d6ece0 37%, var(--paper));
+        --accent-deep: color-mix(in srgb, #fbd6c2 78%, #fff);
+    }
+    :root[data-appearance="dark"][data-palette="cobalt"] {
+        --mint: color-mix(in srgb, #cbe0ff 31%, var(--paper));
+        --peach: color-mix(in srgb, #ffe4bd 37%, var(--paper));
+        --accent-deep: color-mix(in srgb, #cbe0ff 78%, #fff);
+    }
+    :root[data-appearance="dark"][data-palette="lime"] {
+        --mint: color-mix(in srgb, #e4f97b 31%, var(--paper));
+        --peach: color-mix(in srgb, #dce6ff 37%, var(--paper));
+        --accent-deep: color-mix(in srgb, #e4f97b 78%, #fff);
+    }
+    :root[data-appearance="dark"][data-palette="lavender"] {
+        --mint: color-mix(in srgb, #dcd6ff 31%, var(--paper));
+        --peach: color-mix(in srgb, #cdeee0 37%, var(--paper));
+        --accent-deep: color-mix(in srgb, #dcd6ff 78%, #fff);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--text); }
+    h1, h2, h3, p, ul { margin: 0; }
+    button, select { font: inherit; color: inherit; }
+    button, select, a[download] { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+    .symbol-library { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+    .container { width: min(calc(100% - 3rem), 71rem); margin-inline: auto; }
+    .masthead { border-block-end: 1.5px solid var(--ink); }
+    .masthead .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.125rem; }
+    .brand { display: block; width: auto; height: 1.875rem; }
+    :root[data-appearance="dark"] .brand { filter: invert(.92) hue-rotate(180deg); }
+    .choices { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; }
+    .choices button, .sample-toolbar select {
+        min-height: 2.5rem;
+        padding: .375rem .75rem;
+        border: 1.5px solid var(--hair);
+        background: var(--paper);
+        font-size: .83rem;
+        font-weight: 600;
+    }
+    .choices button { display: inline-flex; gap: .35rem; align-items: center; }
+    .choices button:hover, .sample-toolbar select { border-color: var(--ink); }
+    .choices button[aria-pressed="true"] { border-color: var(--ink); background: var(--mint); box-shadow: 2px 2px 0 var(--shadow); }
+    .swatch { width: .65rem; height: .65rem; background: var(--swatch); border: 1px solid var(--ink); }
+    [data-palette-option="mint"] .swatch { --swatch: #c3efd7; }
+    [data-palette-option="terracotta"] .swatch { --swatch: #fbd6c2; }
+    [data-palette-option="cobalt"] .swatch { --swatch: #cbe0ff; }
+    [data-palette-option="lime"] .swatch { --swatch: #e4f97b; }
+    [data-palette-option="lavender"] .swatch { --swatch: #dcd6ff; }
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; margin-block: 2rem 1.25rem; }
+    h1 { font: 800 clamp(1.8rem, 4vw, 2.8rem)/1.08 var(--display); letter-spacing: -.04em; }
+    .intro p { color: var(--soft); font: .875rem/1.55 var(--mono); margin-block-start: .6rem; }
+    .matrix-scroll { overflow: auto; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
+    .matrix { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; min-width: 55rem; }
+    .matrix th, .matrix td { border-block-end: 1px solid var(--hair); border-inline-end: 1px solid var(--hair); }
+    .matrix tr > :last-child { border-inline-end: 0; }
+    .matrix tbody tr:last-child > * { border-block-end: 0; }
+    .matrix thead th { padding: .8rem .65rem; background: var(--mint); text-align: center; font-size: .85rem; font-weight: 700; line-height: 1.45; }
+    .matrix thead th:first-child { width: 11.5rem; text-align: start; padding-inline-start: 1rem; }
+    .matrix tbody th { padding: .55rem 1rem; background: var(--paper-2); text-align: start; }
+    .matrix th:first-child { position: sticky; left: 0; z-index: 1; }
+    .matrix tbody th strong { display: block; font-size: .94rem; line-height: 1.3; }
+    .matrix tbody th span { display: block; color: var(--soft); font: .75rem/1.45 var(--mono); margin-top: .2rem; }
+    .matrix td { text-align: center; padding: .375rem 0; }
+    .matrix td a { display: inline-grid; place-items: center; vertical-align: middle; width: 3.75rem; height: 3.25rem; border-radius: 5px; color: var(--ink); }
+    .matrix td a:hover { background: var(--paper-2); }
+    .matrix td a:focus-visible { outline-offset: -1px; }
+    .render-icon { display: block; width: 48px; height: 48px; color: var(--ink); }
+    :root[data-appearance="dark"] .riso-icon { filter: invert(1) hue-rotate(180deg); }
+    .sample { margin-block: 2.75rem; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
+    .sample-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; border-block-end: 1px solid var(--hair); background: var(--paper-2); padding: .75rem 1rem; }
+    .sample-toolbar h2 { font: 700 1rem/1.35 var(--display); }
+    .sample-content { padding: clamp(1rem, 4vw, 2.75rem); }
+    .sample-content .feat-grid { padding: 0; list-style: none; }
+    .sample-content h4 { margin: 0; font: 700 1.1rem/1.35 var(--display); }
+    @media (max-width: 38rem) {
+        .container { width: calc(100% - 2rem); }
+        .intro { margin-block-start: 1.5rem; }
+        .matrix thead th:first-child { width: 8.25rem; }
+        .matrix tbody th { padding-inline: .65rem; }
+        .choices button { min-height: 2.75rem; }
+    }
+    @media print {
+        .choices, .sample { display: none; }
+        .container { width: 100%; }
+        .matrix { min-width: 0; }
+        .matrix-scroll { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pixel-browser" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M2 4h20v1h1v14h-1v1H2v-1H1V5h1Z"/>
+      <path fill="var(--mint, #c3efd7)" d="M3 6h18v3H3z"/>
+      <path fill="var(--paper, #fff)" d="M3 10h18v8H3z"/>
+      <path fill="currentColor" d="M4 7h2v1H4zm3 0h2v1H7zm6 3h5v2h-2v1h3v2h-2v1h-2v1h-2v2H9v-2h1v-2H7v-2h2v-1h2v-1h2Z"/>
+      <path fill="var(--peach, #f7cbb2)" d="M13 11h3v1h-2v2h3v1h-2v1h-2v1h-2v-2h1v-1H9v-1h2v-1h2Z"/>
+    </symbol>
+    <symbol id="pixel-routes" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M6 11h7V4h5v2h-3v5h3v2h-3v5h3v2h-5v-7H6Z"/>
+      <path fill="currentColor" d="M2 8h6v1h1v6H8v1H2v-1H1V9h1Zm16-6h4v1h1v4h-1v1h-4V7h-1V3h1Zm0 7h4v1h1v4h-1v1h-4v-1h-1v-4h1Zm0 7h4v1h1v4h-1v1h-4v-1h-1v-4h1Z"/>
+      <path fill="var(--mint, #c3efd7)" d="M3 10h4v4H3zm16-6h2v2h-2zm0 14h2v2h-2z"/>
+      <path fill="var(--peach, #f7cbb2)" d="M19 11h2v2h-2z"/>
+    </symbol>
+    <symbol id="pixel-isolation" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M1 2h6v2H3v4H1zm16 0h6v6h-2V4h-4zM1 16h2v4h4v2H1zm20 0h2v6h-6v-2h4zM1 10h2v4H1zm20 0h2v4h-2z"/>
+      <path fill="currentColor" d="M10 5h4v1h2v2h1v3h2v7h-1v1H6v-1H5v-7h2V8h1V6h2z"/>
+      <path fill="var(--paper, #fff)" d="M10 7h4v1h1v3H9V8h1Z"/>
+      <path fill="var(--mint, #c3efd7)" d="M7 12h10v5H7z"/>
+      <path fill="currentColor" d="M11 13h2v3h-2z"/>
+      <path fill="var(--peach, #f7cbb2)" d="M16 5h2v2h-2z"/>
+    </symbol>
+    <symbol id="pixel-subdomains" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M11 5h2v4h6v4h-2v-2h-4v2h-2v-2H7v2H5V9h6ZM5 15h2v3h4v2H3v-2h2zm12 0h2v3h2v2h-6v-2h2Z"/>
+      <path fill="currentColor" d="M8 2h8v5H8zM2 12h7v5H2zm13 0h7v5h-7zM1 19h5v3H1zm7 0h5v3H8zm6 0h4v3h-4zm5 0h4v3h-4z"/>
+      <path fill="var(--mint, #c3efd7)" d="M9 3h6v3H9zM3 13h5v3H3zm13 0h5v3h-5z"/>
+      <path fill="var(--peach, #f7cbb2)" d="M2 20h3v1H2zm7 0h3v1H9zm6 0h2v1h-2zm5 0h2v1h-2z"/>
+    </symbol>
+    <symbol id="pixel-dnslink" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M2 5h12v1h1v13H2v-1H1V6h1Z"/>
+      <path fill="var(--mint, #c3efd7)" d="M3 7h10v10H3Z"/>
+      <path fill="currentColor" d="M4 9h6v1H4zm0 3h7v1H4zm0 3h4v1H4z"/>
+      <path fill="currentColor" d="M12 4h6v1h2v2h1v6h-1v2h-1v1h2v2h2v3h-3v-1h-2v-2h-2v-2h-4v-1h-2v-2H9V7h1V5h2Z"/>
+      <path fill="var(--paper, #fff)" d="M12 6h6v1h1v6h-1v1h-6v-1h-1V7h1Z"/>
+      <path fill="var(--peach, #f7cbb2)" d="M13 8h4v1h-4zm0 2h4v1h-4zm6 7h1v1h2v2h-1v-1h-2z"/>
+    </symbol>
+    <symbol id="pixel-errors" viewBox="0 0 24 24" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M2 4h20v1h1v14h-1v1H2v-1H1V5h1Z"/>
+      <path fill="var(--mint, #c3efd7)" d="M3 6h18v2H3z"/>
+      <path fill="var(--paper, #fff)" d="M3 10h18v8H3z"/>
+      <path fill="currentColor" d="M4 11h2v1h1v1h1v2H7v1H6v1H4v-2h2v-2H4Zm5 4h3v2H9Zm7-5h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-2h1v-1h-4v-2h4v-1h-1Z"/>
+      <path fill="var(--peach, #f7cbb2)" d="M17 12h1v1h2v2h-2v1h-1v-2h-3v-1h3Z"/>
+    </symbol>
+    <symbol id="badge-browser" viewBox="0 0 48 48">
+      <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+      <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--mint, #c3efd7)" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9.5" y="12" width="27" height="23" rx="2.5" fill="var(--paper, #fff)"/>
+      <path d="M10 19h26m-22-3.5h.1m4 0h.1"/>
+      <path d="m24 20-6 8h5l-1 6 7-9h-5z" fill="var(--peach, #f7cbb2)"/>
+      </g>
+    </symbol>
+    <symbol id="badge-routes" viewBox="0 0 48 48">
+      <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+      <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--peach, #f7cbb2)" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 23h6m0 0V13h9m-9 10h9m-9 0v10h9"/>
+      <rect x="8" y="19" width="8" height="8" rx="1" fill="var(--paper, #fff)"/>
+      <rect x="31" y="10" width="6" height="6" rx="1" fill="var(--mint, #c3efd7)"/>
+      <rect x="31" y="20" width="6" height="6" rx="1" fill="var(--paper, #fff)"/>
+      <rect x="31" y="30" width="6" height="6" rx="1" fill="var(--mint, #c3efd7)"/>
+      </g>
+    </symbol>
+    <symbol id="badge-isolation" viewBox="0 0 48 48">
+      <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+      <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--mint, #c3efd7)" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="26" height="26" rx="3" stroke-dasharray="3 3"/>
+      <path d="M19 22v-3a4 4 0 0 1 8 0v3"/>
+      <rect x="16" y="21" width="14" height="10" rx="2" fill="var(--peach, #f7cbb2)"/>
+      <path d="M23 25v2.5"/>
+      </g>
+    </symbol>
+    <symbol id="badge-subdomains" viewBox="0 0 48 48">
+      <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+      <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--peach, #f7cbb2)" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 16v6m-10 4v-4h20v4m-20 5v3m20-3v3"/>
+      <rect x="18" y="9" width="10" height="7" rx="1" fill="var(--paper, #fff)"/>
+      <rect x="8" y="26" width="10" height="6" rx="1" fill="var(--mint, #c3efd7)"/>
+      <rect x="28" y="26" width="10" height="6" rx="1" fill="var(--mint, #c3efd7)"/>
+      <path d="M10 36h6m14 0h6"/>
+      </g>
+    </symbol>
+    <symbol id="badge-dnslink" viewBox="0 0 48 48">
+      <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+      <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--mint, #c3efd7)" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="11" width="20" height="23" rx="2" fill="var(--paper, #fff)"/>
+      <path d="M13 17h9m-9 5h7m-7 5h7m11 3 6 6"/>
+      <circle cx="26.5" cy="24.5" r="7.5" fill="var(--peach, #f7cbb2)"/>
+      <path d="M23.5 24.5h6"/>
+      </g>
+    </symbol>
+    <symbol id="badge-errors" viewBox="0 0 48 48">
+      <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+      <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--peach, #f7cbb2)" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8.5" y="12" width="28.5" height="22" rx="2.5" fill="var(--paper, #fff)"/>
+      <path d="M9 18h27m-23-3h.1m4 0h.1m-4 8 3 3-3 3m5 0h3"/>
+      <path d="M25 26h7m-3-3 3 3-3 3"/>
+      <circle cx="34" cy="12" r="2.6" fill="var(--mint, #c3efd7)"/>
+      </g>
+    </symbol>
+    <symbol id="blueprint-browser" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--peach, #f7cbb2)" d="M7 14 35 5l5 3v27l-28 9-5-3z"/>
+      <path fill="var(--paper, #fff)" d="M7 14 35 5v27L7 41z"/>
+      <path fill="var(--mint, #c3efd7)" d="M7 14 35 5v7L7 21z"/>
+      <path d="m40 35-5-3M14 16l1.5-.5m3.5-1.1 1.5-.5"/>
+      <path fill="var(--peach, #f7cbb2)" d="m23 17-7 11 6-2-2 8 8-12-6 2z"/>
+      <path opacity=".45" d="m41 14 3-1m-3 14 3-1"/>
+      </g>
+    </symbol>
+    <symbol id="blueprint-routes" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--peach, #f7cbb2)" d="m3 29 21-13 21 10v5L24 44 3 34z"/>
+      <path fill="var(--paper, #fff)" d="m3 29 21-13 21 10-21 13z"/>
+      <path d="M24 39v5m-12-15 10-6 5 2.5m-5-2.5 2-4m-2 4 10 7"/>
+      <path fill="var(--mint, #c3efd7)" d="m7 27 5-3 5 2.5v4l-5 3-5-2.5zm12-10 5-3 5 2.5v4l-5 3-5-2.5zm8 6 5-3 5 2.5v4l-5 3-5-2.5zm6 7 5-3 5 2.5v4l-5 3-5-2.5z"/>
+      <path d="m7 27 5 2.5 5-3m-5 3v4m7-16.5 5 2.5 5-3m-5 3v4m3-.5 5 2.5 5-3m-5 3v4m1 1 5 2.5 5-3m-5 3v4"/>
+      </g>
+    </symbol>
+    <symbol id="blueprint-isolation" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--paper, #fff)" d="m5 15 19-10 19 10v20L24 45 5 35z"/>
+      <path fill="var(--mint, #c3efd7)" d="m5 15 19-10 19 10-19 10z"/>
+      <path fill="var(--peach, #f7cbb2)" d="M24 25l19-10v20L24 45z"/>
+      <path d="M24 25v20m-10-17v-2.5c0-3 5-1 5 2.5v2.5"/>
+      <path fill="var(--mint, #c3efd7)" d="m10 27 11 6v7l-11-6z"/>
+      <path d="m16 33.5 0 2.5m13-4 7-3.6m-7 7.6 5-2.6"/>
+      </g>
+    </symbol>
+    <symbol id="blueprint-subdomains" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--peach, #f7cbb2)" d="m4 32 19-10 21 10v4L24 46 4 36z"/>
+      <path fill="var(--paper, #fff)" d="m4 32 19-10 21 10-20 10z"/>
+      <path fill="var(--peach, #f7cbb2)" d="m9 23 14-8 16 8v4l-15 8-15-8z"/>
+      <path fill="var(--paper, #fff)" d="m9 23 14-8 16 8-15 8z"/>
+      <path fill="var(--mint, #c3efd7)" d="m15 14 8-5 10 5v4l-9 5-9-5z"/>
+      <path fill="var(--paper, #fff)" d="m15 14 8-5 10 5-9 5z"/>
+      <path d="M24 19v4m0 8v4m0 7v4m-15-9 4 2m16-1 7-3.5m-7-5.5 5-2.5"/>
+      <path opacity=".45" d="m23 5 2-1m-16 7 2-1m26 1 2 1"/>
+      </g>
+    </symbol>
+    <symbol id="blueprint-dnslink" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--peach, #f7cbb2)" d="m4 21 23-11 14 8v9L18 39 4 31Z"/>
+      <path fill="var(--paper, #fff)" d="m4 21 23-11 14 8-23 12z"/>
+      <path d="M18 30v9m-8-18 10-5m-5 8 6-3m3 11 9-4.5"/>
+      <path fill="var(--mint, #c3efd7)" d="m34 28 10 9v3l-3 2-10-10z"/>
+      <path fill="var(--mint, #c3efd7)" d="M40 19v3c0 6-9 9-15 6-3-1.5-4.5-3.5-4.5-6v-3Z"/>
+      <ellipse cx="30.25" cy="19" rx="9.75" ry="6" fill="var(--paper, #fff)"/>
+      <path d="m27 20 4-2m-1 4 4-2"/>
+      </g>
+    </symbol>
+    <symbol id="blueprint-errors" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--peach, #f7cbb2)" d="M5 13 36 5l6 4v28l-31 8-6-4z"/>
+      <path fill="var(--paper, #fff)" d="M5 13 36 5v28L5 41z"/>
+      <path fill="var(--mint, #c3efd7)" d="M5 13 36 5v7L5 20z"/>
+      <path d="m10 15 1-.25m3-.75 1-.25m21 19.25 6 4m-32-9 4 2-4 4m6-2 5-1.25"/>
+      <path fill="var(--mint, #c3efd7)" d="M21 22.5 28 20.6v-3l6 3.9-6 6.6v-3l-7 1.9Z"/>
+      </g>
+    </symbol>
+    <symbol id="collage-browser" viewBox="0 0 48 48">
+      <rect x="17" y="14" width="27" height="27" fill="var(--peach, #f7cbb2)"/>
+      <path fill="var(--mint, #c3efd7)" d="M3 8h34v28H3z"/>
+      <path fill="currentColor" d="M3 8h34v9H3z"/>
+      <circle cx="8" cy="12.5" r="1.5" fill="var(--paper, #fff)"/>
+      <circle cx="13.5" cy="12.5" r="1.5" fill="var(--paper, #fff)"/>
+      <path fill="currentColor" d="m24 15-12 15h10l-2 10 16-19H25l3-6z"/>
+    </symbol>
+    <symbol id="collage-routes" viewBox="0 0 48 48">
+      <path fill="currentColor" d="M13 21h12V8h12v5h-7v8h7v5h-7v9h7v5H25V26H13z"/>
+      <circle cx="12" cy="23.5" r="9" fill="var(--mint, #c3efd7)"/>
+      <circle cx="12" cy="23.5" r="3" fill="currentColor"/>
+      <path fill="var(--peach, #f7cbb2)" d="M34 4h10v12H34zm0 28h10v12H34z"/>
+      <path fill="var(--mint, #c3efd7)" d="M34 18h10v12H34z"/>
+    </symbol>
+    <symbol id="collage-isolation" viewBox="0 0 48 48">
+      <path fill="var(--mint, #c3efd7)" d="M4 4h16v5H9v11H4Zm24 0h16v16h-5V9H28ZM4 28h5v11h11v5H4Zm35 0h5v16H28v-5h11Z"/>
+      <path fill="currentColor" d="M15.5 20v-5a8.5 8.5 0 1 1 17 0v5H28v-5a4 4 0 1 0-8 0v5z"/>
+      <rect x="12" y="19" width="24" height="17" fill="var(--peach, #f7cbb2)"/>
+      <circle cx="24" cy="26" r="2.6" fill="currentColor"/>
+      <path fill="currentColor" d="M22.5 26h3v5h-3z"/>
+    </symbol>
+    <symbol id="collage-subdomains" viewBox="0 0 48 48">
+      <path fill="var(--mint, #c3efd7)" d="M4 6h30v24H4z"/>
+      <path fill="var(--peach, #f7cbb2)" d="M10 12h30v24H10z"/>
+      <path fill="currentColor" d="M16 18h28v24H16z"/>
+      <path fill="var(--paper, #fff)" d="M20 22h20v16H20z"/>
+      <path fill="currentColor" d="M28 24h4v4h-4zm1 4h2v3h6v4h-3v-2h-8v2h-3v-4h6z"/>
+    </symbol>
+    <symbol id="collage-dnslink" viewBox="0 0 48 48">
+      <path fill="var(--peach, #f7cbb2)" d="M4 10h28v27H4z"/>
+      <path fill="currentColor" d="M8 14h12v3H8zm0 7h18v3H8zm0 7h12v3H8z"/>
+      <path fill="currentColor" d="m32 28 12 11-5 5-11-12z"/>
+      <circle cx="28" cy="22" r="12" fill="currentColor"/>
+      <circle cx="28" cy="22" r="8" fill="var(--mint, #c3efd7)"/>
+      <path fill="currentColor" d="M24 20h8v2h-8zm0 4h5v2h-5z"/>
+    </symbol>
+    <symbol id="collage-errors" viewBox="0 0 48 48">
+      <path fill="var(--peach, #f7cbb2)" d="M15 10h20v7h10v25H15z"/>
+      <path fill="currentColor" d="M3 6h36v27H3z"/>
+      <path fill="var(--mint, #c3efd7)" d="M3 6h36v7H3z"/>
+      <path fill="currentColor" d="M7 8.5h3v2H7zm5 0h3v2h-3z"/>
+      <path fill="var(--paper, #fff)" d="m10 17 6 5-6 5-2-2 4-3-4-3zm8 8h5v2h-5z"/>
+      <path fill="var(--mint, #c3efd7)" stroke="currentColor" stroke-width="1.5" d="M27 30h8v-5l10 8-10 8v-5h-8z"/>
+    </symbol>
+    <symbol id="terminal-browser" viewBox="0 0 48 48">
+      <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+      <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="11" y="12" width="25" height="23" rx="1"/>
+      <path d="M11 18h25m-21-3h.1m3.5 0h.1"/>
+      <path fill="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke-width="0" d="m24 19-7 9h6l-2 6 9-10h-6l2-5z"/>
+      </g>
+    </symbol>
+    <symbol id="terminal-routes" viewBox="0 0 48 48">
+      <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+      <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 24h8m0 0V13h8m-8 11h8m-8 0v11h8"/>
+      <rect x="10" y="21" width="6" height="6" fill="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke="none"/>
+      <rect x="32" y="10" width="6" height="6"/>
+      <rect x="32" y="21" width="6" height="6"/>
+      <rect x="32" y="32" width="6" height="6"/>
+      </g>
+    </symbol>
+    <symbol id="terminal-isolation" viewBox="0 0 48 48">
+      <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+      <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="28" height="28" stroke-dasharray="3 3" opacity=".75"/>
+      <path d="M19 23v-4a5 5 0 0 1 10 0v4"/>
+      <rect x="16" y="23" width="16" height="11" rx="1"/>
+      <path stroke="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke-width="2.7" d="M24 27v3.5"/>
+      </g>
+    </symbol>
+    <symbol id="terminal-subdomains" viewBox="0 0 48 48">
+      <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+      <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 13v20m0-10h6m-6 10h13m-7-10v5m0 0h7"/>
+      <path fill="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke="none" d="M10 10h17l3 3h4v5H10Z"/>
+      <path d="M17 21h15l2 2h4v4H17Zm7 10h9l2 2h3v4H24Z"/>
+      </g>
+    </symbol>
+    <symbol id="terminal-dnslink" viewBox="0 0 48 48">
+      <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+      <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="24" r="13"/>
+      <circle cx="24" cy="24" r="8" opacity=".55"/>
+      <path d="M10 24h28M24 10v28" opacity=".38"/>
+      <path d="m24 24 9-8"/>
+      <circle cx="27.5" cy="30" r="2.4" fill="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="terminal-errors" viewBox="0 0 48 48">
+      <path fill="#141915" stroke="currentColor" stroke-width="1" d="M2.5 2.5h35l8 8v35h-35l-8-8Z"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width=".65" opacity=".26" d="M5 9h31M5 14h37M5 19h38M5 24h38M5 29h38M5 34h38M9 39h34"/>
+      <path fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1" opacity=".7" d="M7 12V7h5m29 29v5h-5"/>
+      <g fill="none" stroke="color-mix(in srgb, var(--mint, #c3efd7) 62%, #f2fff8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="12" width="30" height="24" rx="1"/>
+      <path d="M9 18h30m-26-3h.1m3.5 0h.1m-2 8 3.5 3.5-3.5 3.5m6 0h4"/>
+      <path stroke="color-mix(in srgb, var(--peach, #f7cbb2) 56%, #fff4e8)" stroke-width="2" d="M27 26.5h8m-3-3 3 3-3 3"/>
+      </g>
+    </symbol>
+  </svg>
+  <header class="masthead">
+    <div class="container">
+      <img class="brand" src="../brand/logo.svg" width="276" height="64" alt="ethna.me">
+      <div class="choices" role="group" aria-label="浅色与深色模式">
+        <button type="button" data-appearance-option="light" aria-pressed="true">浅色</button>
+        <button type="button" data-appearance-option="dark" aria-pressed="false">深色</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="intro">
+      <div>
+        <h1 id="comparison-title">首页功能图标</h1>
+        <p>6 套风格 · 36 个图标。点击图标下载源文件。</p>
+      </div>
+      <div class="choices" role="group" aria-label="切换配色">
+        <button type="button" data-palette-option="mint" aria-pressed="true"><span class="swatch" aria-hidden="true"></span>薄荷绿</button>
+        <button type="button" data-palette-option="terracotta" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>陶土橙</button>
+        <button type="button" data-palette-option="cobalt" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>晴钴蓝</button>
+        <button type="button" data-palette-option="lime" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>酸柠黄</button>
+        <button type="button" data-palette-option="lavender" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>淡紫</button>
+      </div>
+    </div>
+    <div class="matrix-scroll" tabindex="0" role="region" aria-labelledby="comparison-title">
+      <table class="matrix" aria-labelledby="comparison-title">
+        <thead>
+          <tr>
+            <th scope="col">风格</th>
+            <th scope="col">免插件直接打开</th>
+            <th scope="col">三种访问入口</th>
+            <th scope="col">独立域名隔离</th>
+            <th scope="col">多级子域兼容</th>
+            <th scope="col">实时 DNSLink 探测</th>
+            <th scope="col">统一错误引导</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-icon-style="pixel">
+            <th scope="row"><strong>精致像素风</strong><span>24×24 点阵</span></th>
+            <td><a href="pixel/browser.svg" download="pixel-browser.svg" aria-label="下载精致像素风图标 · 免插件直接打开" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-browser"/></svg></a></td>
+            <td><a href="pixel/routes.svg" download="pixel-routes.svg" aria-label="下载精致像素风图标 · 三种访问入口" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-routes"/></svg></a></td>
+            <td><a href="pixel/isolation.svg" download="pixel-isolation.svg" aria-label="下载精致像素风图标 · 独立域名隔离" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-isolation"/></svg></a></td>
+            <td><a href="pixel/subdomains.svg" download="pixel-subdomains.svg" aria-label="下载精致像素风图标 · 多级子域兼容" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-subdomains"/></svg></a></td>
+            <td><a href="pixel/dnslink.svg" download="pixel-dnslink.svg" aria-label="下载精致像素风图标 · 实时 DNSLink 探测" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-dnslink"/></svg></a></td>
+            <td><a href="pixel/errors.svg" download="pixel-errors.svg" aria-label="下载精致像素风图标 · 统一错误引导" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-errors"/></svg></a></td>
+          </tr>
+          <tr data-icon-style="badge">
+            <th scope="row"><strong>硬阴影贴纸</strong><span>双色底与 3px 阴影</span></th>
+            <td><a href="badge/browser.svg" download="badge-browser.svg" aria-label="下载硬阴影贴纸图标 · 免插件直接打开" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#badge-browser"/></svg></a></td>
+            <td><a href="badge/routes.svg" download="badge-routes.svg" aria-label="下载硬阴影贴纸图标 · 三种访问入口" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#badge-routes"/></svg></a></td>
+            <td><a href="badge/isolation.svg" download="badge-isolation.svg" aria-label="下载硬阴影贴纸图标 · 独立域名隔离" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#badge-isolation"/></svg></a></td>
+            <td><a href="badge/subdomains.svg" download="badge-subdomains.svg" aria-label="下载硬阴影贴纸图标 · 多级子域兼容" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#badge-subdomains"/></svg></a></td>
+            <td><a href="badge/dnslink.svg" download="badge-dnslink.svg" aria-label="下载硬阴影贴纸图标 · 实时 DNSLink 探测" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#badge-dnslink"/></svg></a></td>
+            <td><a href="badge/errors.svg" download="badge-errors.svg" aria-label="下载硬阴影贴纸图标 · 统一错误引导" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#badge-errors"/></svg></a></td>
+          </tr>
+          <tr data-icon-style="blueprint">
+            <th scope="row"><strong>等距蓝图</strong><span>等距透视与线框</span></th>
+            <td><a href="blueprint/browser.svg" download="blueprint-browser.svg" aria-label="下载等距蓝图图标 · 免插件直接打开" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#blueprint-browser"/></svg></a></td>
+            <td><a href="blueprint/routes.svg" download="blueprint-routes.svg" aria-label="下载等距蓝图图标 · 三种访问入口" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#blueprint-routes"/></svg></a></td>
+            <td><a href="blueprint/isolation.svg" download="blueprint-isolation.svg" aria-label="下载等距蓝图图标 · 独立域名隔离" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#blueprint-isolation"/></svg></a></td>
+            <td><a href="blueprint/subdomains.svg" download="blueprint-subdomains.svg" aria-label="下载等距蓝图图标 · 多级子域兼容" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#blueprint-subdomains"/></svg></a></td>
+            <td><a href="blueprint/dnslink.svg" download="blueprint-dnslink.svg" aria-label="下载等距蓝图图标 · 实时 DNSLink 探测" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#blueprint-dnslink"/></svg></a></td>
+            <td><a href="blueprint/errors.svg" download="blueprint-errors.svg" aria-label="下载等距蓝图图标 · 统一错误引导" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#blueprint-errors"/></svg></a></td>
+          </tr>
+          <tr data-icon-style="risograph">
+            <th scope="row"><strong>孔版微缩插画</strong><span>双色颗粒印刷</span></th>
+            <td><a href="risograph/browser.png" download="risograph-browser.png" aria-label="下载孔版微缩插画图标 · 免插件直接打开" title="下载 PNG"><img class="render-icon riso-icon" src="risograph/browser.png" width="48" height="48" alt=""></a></td>
+            <td><a href="risograph/routes.png" download="risograph-routes.png" aria-label="下载孔版微缩插画图标 · 三种访问入口" title="下载 PNG"><img class="render-icon riso-icon" src="risograph/routes.png" width="48" height="48" alt=""></a></td>
+            <td><a href="risograph/isolation.png" download="risograph-isolation.png" aria-label="下载孔版微缩插画图标 · 独立域名隔离" title="下载 PNG"><img class="render-icon riso-icon" src="risograph/isolation.png" width="48" height="48" alt=""></a></td>
+            <td><a href="risograph/subdomains.png" download="risograph-subdomains.png" aria-label="下载孔版微缩插画图标 · 多级子域兼容" title="下载 PNG"><img class="render-icon riso-icon" src="risograph/subdomains.png" width="48" height="48" alt=""></a></td>
+            <td><a href="risograph/dnslink.png" download="risograph-dnslink.png" aria-label="下载孔版微缩插画图标 · 实时 DNSLink 探测" title="下载 PNG"><img class="render-icon riso-icon" src="risograph/dnslink.png" width="48" height="48" alt=""></a></td>
+            <td><a href="risograph/errors.png" download="risograph-errors.png" aria-label="下载孔版微缩插画图标 · 统一错误引导" title="下载 PNG"><img class="render-icon riso-icon" src="risograph/errors.png" width="48" height="48" alt=""></a></td>
+          </tr>
+          <tr data-icon-style="collage">
+            <th scope="row"><strong>双色几何拼贴</strong><span>实心色块与留白</span></th>
+            <td><a href="collage/browser.svg" download="collage-browser.svg" aria-label="下载双色几何拼贴图标 · 免插件直接打开" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#collage-browser"/></svg></a></td>
+            <td><a href="collage/routes.svg" download="collage-routes.svg" aria-label="下载双色几何拼贴图标 · 三种访问入口" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#collage-routes"/></svg></a></td>
+            <td><a href="collage/isolation.svg" download="collage-isolation.svg" aria-label="下载双色几何拼贴图标 · 独立域名隔离" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#collage-isolation"/></svg></a></td>
+            <td><a href="collage/subdomains.svg" download="collage-subdomains.svg" aria-label="下载双色几何拼贴图标 · 多级子域兼容" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#collage-subdomains"/></svg></a></td>
+            <td><a href="collage/dnslink.svg" download="collage-dnslink.svg" aria-label="下载双色几何拼贴图标 · 实时 DNSLink 探测" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#collage-dnslink"/></svg></a></td>
+            <td><a href="collage/errors.svg" download="collage-errors.svg" aria-label="下载双色几何拼贴图标 · 统一错误引导" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#collage-errors"/></svg></a></td>
+          </tr>
+          <tr data-icon-style="terminal">
+            <th scope="row"><strong>复古终端</strong><span>深色屏与荧光线</span></th>
+            <td><a href="terminal/browser.svg" download="terminal-browser.svg" aria-label="下载复古终端图标 · 免插件直接打开" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#terminal-browser"/></svg></a></td>
+            <td><a href="terminal/routes.svg" download="terminal-routes.svg" aria-label="下载复古终端图标 · 三种访问入口" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#terminal-routes"/></svg></a></td>
+            <td><a href="terminal/isolation.svg" download="terminal-isolation.svg" aria-label="下载复古终端图标 · 独立域名隔离" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#terminal-isolation"/></svg></a></td>
+            <td><a href="terminal/subdomains.svg" download="terminal-subdomains.svg" aria-label="下载复古终端图标 · 多级子域兼容" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#terminal-subdomains"/></svg></a></td>
+            <td><a href="terminal/dnslink.svg" download="terminal-dnslink.svg" aria-label="下载复古终端图标 · 实时 DNSLink 探测" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#terminal-dnslink"/></svg></a></td>
+            <td><a href="terminal/errors.svg" download="terminal-errors.svg" aria-label="下载复古终端图标 · 统一错误引导" title="下载 SVG"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#terminal-errors"/></svg></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <section class="sample" aria-labelledby="sample-title">
+      <div class="sample-toolbar">
+        <h2 id="sample-title">放进首页看</h2>
+        <select id="sample-style" aria-label="首页预览风格">
+          <option value="pixel">精致像素风</option>
+          <option value="badge">硬阴影贴纸</option>
+          <option value="blueprint">等距蓝图</option>
+          <option value="risograph">孔版微缩插画</option>
+          <option value="collage">双色几何拼贴</option>
+          <option value="terminal">复古终端</option>
+        </select>
+      </div>
+      <div class="sample-content">
+        <h3 id="feature-section-title" class="sec-title">为公共访问而构建的网关</h3>
+        <ul class="feat-grid" aria-labelledby="feature-section-title">
+          <li class="feat-item">
+            <span class="px-ico sample-icon"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-browser"/></svg></span>
+            <h4>免插件直接打开</h4>
+            <p>不用安装浏览器扩展或本地 IPFS 节点，输入域名即可访问。</p>
+          </li>
+          <li class="feat-item">
+            <span class="px-ico sample-icon"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-routes"/></svg></span>
+            <h4>三种访问入口</h4>
+            <p>支持站点子域、保留 /ipns/ 路径，以及原生 IPNS 公钥直连。</p>
+          </li>
+          <li class="feat-item">
+            <span class="px-ico sample-icon"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-isolation"/></svg></span>
+            <h4>独立域名隔离</h4>
+            <p>单级 .eth 自动映射到独立子域，完整支持本地存储与登录态。</p>
+          </li>
+          <li class="feat-item">
+            <span class="px-ico sample-icon"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-subdomains"/></svg></span>
+            <h4>多级子域兼容</h4>
+            <p>多级 .eth 名称通过 /ipns/ 路径沙盒化访问，站内跳转不丢失。</p>
+          </li>
+          <li class="feat-item">
+            <span class="px-ico sample-icon"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-dnslink"/></svg></span>
+            <h4>实时 DNSLink 探测</h4>
+            <p>内置 dns.ethna.me 查询接口，随时排查 _dnslink TXT 记录。</p>
+          </li>
+          <li class="feat-item">
+            <span class="px-ico sample-icon"><svg class="render-icon" width="48" height="48" aria-hidden="true"><use href="#pixel-errors"/></svg></span>
+            <h4>统一错误引导</h4>
+            <p>解析失败、节点超时或格式错误时给出明确原因与下一步操作。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <script>
+    const page = document.documentElement;
+    const appearanceButtons = [...document.querySelectorAll("[data-appearance-option]")];
+    const paletteButtons = [...document.querySelectorAll("[data-palette-option]")];
+    const sampleStyle = document.querySelector("#sample-style");
+    const sampleIcons = [...document.querySelectorAll(".sample-icon")];
+
+    function syncAppearanceButtons() {
+      for (const button of appearanceButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.appearanceOption === page.dataset.appearance));
+      }
+    }
+
+    for (const button of appearanceButtons) {
+      button.addEventListener("click", () => {
+        page.dataset.appearance = button.dataset.appearanceOption;
+        syncAppearanceButtons();
+      });
+    }
+    syncAppearanceButtons();
+
+    for (const button of paletteButtons) {
+      button.addEventListener("click", () => {
+        page.dataset.palette = button.dataset.paletteOption;
+        for (const option of paletteButtons) {
+          option.setAttribute("aria-pressed", String(option === button));
+        }
+      });
+    }
+
+    sampleStyle.addEventListener("change", () => {
+      const styleRow = document.querySelector(`[data-icon-style="${sampleStyle.value}"]`);
+      const icons = [...styleRow.querySelectorAll(".render-icon")];
+      sampleIcons.forEach((sample, index) => sample.replaceChildren(icons[index].cloneNode(true)));
+    });
+  </script>
+</body>
+</html>

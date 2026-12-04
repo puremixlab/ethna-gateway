@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="免插件直接打开 · 等距蓝图">
+  <title>免插件直接打开 · 等距蓝图</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="var(--peach, #f7cbb2)" d="M7 14 35 5l5 3v27l-28 9-5-3z"/>
+  <path fill="var(--paper, #fff)" d="M7 14 35 5v27L7 41z"/>
+  <path fill="var(--mint, #c3efd7)" d="M7 14 35 5v7L7 21z"/>
+  <path d="m40 35-5-3M14 16l1.5-.5m3.5-1.1 1.5-.5"/>
+  <path fill="var(--peach, #f7cbb2)" d="m23 17-7 11 6-2-2 8 8-12-6 2z"/>
+  <path opacity=".45" d="m41 14 3-1m-3 14 3-1"/>
+  </g>
+</svg>

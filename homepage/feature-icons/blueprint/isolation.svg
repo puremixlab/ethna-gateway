@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="独立域名隔离 · 等距蓝图">
+  <title>独立域名隔离 · 等距蓝图</title>
+  <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="var(--paper, #fff)" d="m5 15 19-10 19 10v20L24 45 5 35z"/>
+  <path fill="var(--mint, #c3efd7)" d="m5 15 19-10 19 10-19 10z"/>
+  <path fill="var(--peach, #f7cbb2)" d="M24 25l19-10v20L24 45z"/>
+  <path d="M24 25v20m-10-17v-2.5c0-3 5-1 5 2.5v2.5"/>
+  <path fill="var(--mint, #c3efd7)" d="m10 27 11 6v7l-11-6z"/>
+  <path d="m16 33.5 0 2.5m13-4 7-3.6m-7 7.6 5-2.6"/>
+  </g>
+</svg>

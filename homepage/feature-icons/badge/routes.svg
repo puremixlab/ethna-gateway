@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="三种访问入口 · 硬阴影贴纸">
+  <title>三种访问入口 · 硬阴影贴纸</title>
+  <rect x="4" y="4" width="43" height="43" rx="10" fill="var(--shadow, #000)"/>
+  <rect x="1" y="1" width="43" height="43" rx="10" fill="var(--peach, #f7cbb2)" stroke="currentColor" stroke-width="1.5"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 23h6m0 0V13h9m-9 10h9m-9 0v10h9"/>
+  <rect x="8" y="19" width="8" height="8" rx="1" fill="var(--paper, #fff)"/>
+  <rect x="31" y="10" width="6" height="6" rx="1" fill="var(--mint, #c3efd7)"/>
+  <rect x="31" y="20" width="6" height="6" rx="1" fill="var(--paper, #fff)"/>
+  <rect x="31" y="30" width="6" height="6" rx="1" fill="var(--mint, #c3efd7)"/>
+  </g>
+</svg>

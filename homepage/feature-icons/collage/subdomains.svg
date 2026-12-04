@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="多级子域兼容 · 双色几何拼贴">
+  <title>多级子域兼容 · 双色几何拼贴</title>
+  <path fill="var(--mint, #c3efd7)" d="M4 6h30v24H4z"/>
+  <path fill="var(--peach, #f7cbb2)" d="M10 12h30v24H10z"/>
+  <path fill="currentColor" d="M16 18h28v24H16z"/>
+  <path fill="var(--paper, #fff)" d="M20 22h20v16H20z"/>
+  <path fill="currentColor" d="M28 24h4v4h-4zm1 4h2v3h6v4h-3v-2h-8v2h-3v-4h6z"/>
+</svg>

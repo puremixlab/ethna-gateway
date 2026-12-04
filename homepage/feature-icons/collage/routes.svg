@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="三种访问入口 · 双色几何拼贴">
+  <title>三种访问入口 · 双色几何拼贴</title>
+  <path fill="currentColor" d="M13 21h12V8h12v5h-7v8h7v5h-7v9h7v5H25V26H13z"/>
+  <circle cx="12" cy="23.5" r="9" fill="var(--mint, #c3efd7)"/>
+  <circle cx="12" cy="23.5" r="3" fill="currentColor"/>
+  <path fill="var(--peach, #f7cbb2)" d="M34 4h10v12H34zm0 28h10v12H34z"/>
+  <path fill="var(--mint, #c3efd7)" d="M34 18h10v12H34z"/>
+</svg>

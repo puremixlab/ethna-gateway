@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" color="var(--ink, #000)" role="img" aria-label="实时 DNSLink 探测 · 双色几何拼贴">
+  <title>实时 DNSLink 探测 · 双色几何拼贴</title>
+  <path fill="var(--peach, #f7cbb2)" d="M4 10h28v27H4z"/>
+  <path fill="currentColor" d="M8 14h12v3H8zm0 7h18v3H8zm0 7h12v3H8z"/>
+  <path fill="currentColor" d="m32 28 12 11-5 5-11-12z"/>
+  <circle cx="28" cy="22" r="12" fill="currentColor"/>
+  <circle cx="28" cy="22" r="8" fill="var(--mint, #c3efd7)"/>
+  <path fill="currentColor" d="M24 20h8v2h-8zm0 4h5v2h-5z"/>
+</svg>

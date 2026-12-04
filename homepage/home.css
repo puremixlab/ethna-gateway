@@ -187,8 +187,22 @@ h1 {
     background: var(--white);
     box-shadow: 4px 4px 0 var(--shadow);
     overflow: hidden;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
 }
-.limo-field:focus-within { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+.limo-field:focus-within {
+    outline: none;
+    border-color: var(--accent-deep);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-deep) 20%, transparent), 4px 4px 0 var(--shadow);
+}
+.limo-field:has(:focus-visible) {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 3px;
+}
+.limo-field.is-invalid:focus-within {
+    border-color: var(--alert);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--alert) 20%, transparent), 4px 4px 0 var(--shadow);
+}
+.limo-field.is-invalid:has(:focus-visible) { outline-color: var(--alert); }
 .limo-btn {
     border-left: 1.5px solid var(--ink);
     background: var(--mint);

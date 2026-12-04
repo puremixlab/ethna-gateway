@@ -155,9 +155,23 @@ code { font-family: var(--mono); }
     align-items: stretch;
     border: 2px solid var(--ink);
     background: var(--white);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
 }
-.field:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field:focus-within {
+    outline: none;
+    border-color: var(--accent-deep);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-deep) 18%, transparent);
+}
+.field:has(:focus-visible) {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 3px;
+}
 .field.is-invalid { border-color: var(--alert); }
+.field.is-invalid:focus-within {
+    border-color: var(--alert);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--alert) 20%, transparent);
+}
+.field.is-invalid:has(:focus-visible) { outline-color: var(--alert); }
 .field input {
     flex: 1;
     min-width: 0;

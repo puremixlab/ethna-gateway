@@ -262,6 +262,13 @@ function markup(url, language, invalidInput) {
                 <a class="nav-section" href="#features">${t.navFeatures}</a>
                 <a class="nav-section" href="#routes">${t.navRoutes}</a>
                 <a class="nav-section" href="#how">${t.navHow}</a>
+                <div class="palette-bar" role="group" aria-label="${t.palettesLabel}" data-palette-bar>
+                    <button type="button" class="pal-btn is-active" data-palette="mint" aria-pressed="true" aria-label="${t.pMint}" title="${t.pMint}"><span class="pal-dot pal-mint"></span></button>
+                    <button type="button" class="pal-btn" data-palette="terracotta" aria-pressed="false" aria-label="${t.pTerra}" title="${t.pTerra}"><span class="pal-dot pal-terra"></span></button>
+                    <button type="button" class="pal-btn" data-palette="cobalt" aria-pressed="false" aria-label="${t.pCobalt}" title="${t.pCobalt}"><span class="pal-dot pal-cobalt"></span></button>
+                    <button type="button" class="pal-btn" data-palette="lime" aria-pressed="false" aria-label="${t.pLime}" title="${t.pLime}"><span class="pal-dot pal-lime"></span></button>
+                    <button type="button" class="pal-btn" data-palette="lavender" aria-pressed="false" aria-label="${t.pLav}" title="${t.pLav}"><span class="pal-dot pal-lav"></span></button>
+                </div>
                 ${langSwitchHtml(language, "/?lang=zh", "/?lang=en")}
                 <a class="limo-cta nav-cta" href="#site-address">${t.navStart}</a>
             </nav>
@@ -288,7 +295,15 @@ function markup(url, language, invalidInput) {
                     <input type="hidden" name="lang" value="${language}">
                     <label class="sr-only" for="site-address">${t.label}</label>
                     <div class="field limo-field${invalid ? " is-invalid" : ""}">
-                        <input id="site-address" name="site" type="text" inputmode="url" enterkeyhint="go" maxlength="2048" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${t.placeholder}" value="${inputValue}" required${invalid ? ' aria-invalid="true" aria-describedby="address-error"' : ""}>
+                        <div class="field-input">
+                            <span class="field-ico" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges" focusable="false">
+                                    <path fill="currentColor" fill-rule="evenodd" d="M6 1h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2ZM6 3v1H4v2H3v6h1v2h2v1h6v-1h2v-2h1V6h-1V4h-2V3Z"/>
+                                    <path fill="currentColor" d="M2 8h14v2H2Zm5-4h1v2H7v6h1v2H7v-2H6V6h1Zm3 0h1v2h1v6h-1v2h-1v-2h1V6h-1Z"/>
+                                </svg>
+                            </span>
+                            <input id="site-address" name="site" type="text" inputmode="url" enterkeyhint="go" maxlength="2048" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${t.placeholder}" value="${inputValue}" required${invalid ? ' aria-invalid="true" aria-describedby="address-error"' : ""}>
+                        </div>
                         <button class="btn limo-btn" type="submit">${t.open} <span class="btn-arrow" aria-hidden="true">→</span></button>
                     </div>
                     ${invalid ? `<p id="address-error" class="form-error" role="alert"><strong>${t.invalidTitle}</strong> ${t.invalid}</p>` : ""}
@@ -514,14 +529,33 @@ function markup(url, language, invalidInput) {
                         <g class="seq-actors">
                             <a href="${exampleSite}">
                                 <rect x="30" y="16" width="120" height="34" class="viz-end-box" />
-                                <text class="viz-end-code" x="90" y="38" text-anchor="middle">${t.seqBrowser}</text>
+                                <svg class="seq-end-ico" x="40" y="26" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+                                    <path fill="currentColor" fill-rule="evenodd" d="M2 2h10v1h1v8h-1v1H2v-1H1V3h1ZM2 5v6h10V5ZM3 3v1h1V3Zm2 0v1h1V3Z"/>
+                                    <path fill="var(--mint, #c3efd7)" d="M4 7h6v2H4Z"/>
+                                </svg>
+                                <text class="viz-end-code" x="98" y="38" text-anchor="middle">${t.seqBrowser}</text>
                             </a>
                             <rect x="220" y="16" width="120" height="34" class="viz-box" />
-                            <text class="viz-code" x="280" y="38" text-anchor="middle">${t.seqGateway}</text>
+                            <svg x="229" y="26" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+                                <path fill="currentColor" d="M6 1h2v3H6ZM1 6h3v2H1Zm9 0h3v2h-3Zm-4 4h2v3H6Z"/>
+                                <path fill="currentColor" d="M5 3h4v1h1v1h1v4h-1v1H9v1H5v-1H4V9H3V5h1V4h1Z"/>
+                                <path fill="var(--mint, #c3efd7)" d="M6 5h2v1h1v2H8v1H6V8H5V6h1Z"/>
+                            </svg>
+                            <text class="viz-code" x="289" y="38" text-anchor="middle">${t.seqGateway}</text>
                             <rect x="410" y="16" width="120" height="34" class="viz-box" />
-                            <text class="viz-code" x="470" y="38" text-anchor="middle">${t.seqDns}</text>
+                            <svg x="417" y="26" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+                                <path fill="currentColor" d="M4 1h8v12H4v-1H2v-1h1V9H2V8h1V6H2V5h1V3H2V2h2Z"/>
+                                <path fill="var(--peach, #f7cbb2)" d="M5 2h6v10H5Z"/>
+                                <path fill="currentColor" d="M6 4h4v1H6Zm0 2h4v1H6Zm0 2h3v1H6Z"/>
+                            </svg>
+                            <text class="viz-code" x="480" y="38" text-anchor="middle">${t.seqDns}</text>
                             <rect x="600" y="16" width="120" height="34" class="viz-box" />
-                            <text class="viz-code" x="660" y="38" text-anchor="middle">${t.seqIpfs}</text>
+                            <svg x="609" y="26" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+                                <path fill="currentColor" d="M6 1h2v1h2v1h2v1h1v6h-1v1h-2v1H8v1H6v-1H4v-1H2v-1H1V4h1V3h2V2h2Z"/>
+                                <path fill="var(--mint, #c3efd7)" d="M6 2h2v1h2v1h1v1H9v1H5V5H3V4h1V3h2ZM2 6h2v1h2v4H4v-1H2Z"/>
+                                <path fill="var(--peach, #f7cbb2)" d="M8 7h2V6h2v4h-2v1H8Z"/>
+                            </svg>
+                            <text class="viz-code" x="670" y="38" text-anchor="middle">${t.seqIpfs}</text>
                         </g>
                         <line x1="90" y1="50" x2="90" y2="232" class="seq-line" />
                         <line x1="280" y1="50" x2="280" y2="232" class="seq-line" />
@@ -556,19 +590,39 @@ function markup(url, language, invalidInput) {
                 <h2 id="steps-title" class="band-title">${t.stepsTitle}</h2>
                 <ol class="steps-stack">
                     <li class="step-item" data-reveal>
-                        <div class="step-ico">01</div>
+                        <div class="step-ico" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
+                                <path fill="currentColor" d="M3 5h18v1h2v12h-2v1H3v-1H1V6h2Z"/>
+                                <path fill="var(--mint, #c3efd7)" d="M4 7h16v1h1v8h-1v1H4v-1H3V8h1Z"/>
+                                <path fill="currentColor" d="M5 11h3v2H5zm4 0h3v2H9zm5-3h6v2h-2v4h2v2h-6v-2h2v-4h-2Z"/>
+                            </svg>
+                        </div>
                         <h3>${t.st1Title}</h3>
                         <p>${t.st1Text}</p>
                         <a class="limo-cta limo-cta-white" href="#site-address">${t.st1Btn}</a>
                     </li>
                     <li class="step-item" data-reveal>
-                        <div class="step-ico">02</div>
+                        <div class="step-ico" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
+                                <path fill="currentColor" d="M9 1h6v3h2V3h3v2h1v2h-1v2h3v6h-3v2h1v2h-1v2h-3v-1h-2v3H9v-3H7v1H4v-2H3v-2h1v-2H1V9h3V7H3V5h1V3h3v1h2Z"/>
+                                <path fill="var(--mint, #c3efd7)" d="M9 5h6v1h3v3h1v6h-1v3h-3v1H9v-1H6v-3H5V9h1V6h3Z"/>
+                                <path fill="currentColor" d="M10 8h4v1h1v1h1v4h-1v1h-1v1h-4v-1H9v-1H8v-4h1V9h1Z"/>
+                                <rect x="10" y="10" width="4" height="4" fill="var(--peach, #f7cbb2)"/>
+                            </svg>
+                        </div>
                         <h3>${t.st2Title}</h3>
                         <p>${t.st2Text}</p>
                         <a class="limo-cta limo-cta-white" href="#how">${t.st2Btn}</a>
                     </li>
                     <li class="step-item" data-reveal>
-                        <div class="step-ico">03</div>
+                        <div class="step-ico" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
+                                <path fill="currentColor" d="M9 2h6v1h2v2h2v6h-2V6h-2V4H9v2H7v5H5V5h2V3h2Z"/>
+                                <path fill="currentColor" d="M4 10h16v1h1v10h-1v1H4v-1H3V11h1Z"/>
+                                <path fill="var(--mint, #c3efd7)" d="M5 12h14v8H5Z"/>
+                                <path fill="currentColor" d="M15 13h3v2h-2v1h-1v1h-1v2h-3v-1h-1v-1H8v-2h3v1h2v-1h1v-1h1Z"/>
+                            </svg>
+                        </div>
                         <h3>${t.st3Title}</h3>
                         <p>${t.st3Text}</p>
                         <a class="limo-cta limo-cta-white" href="${exampleSite}">${t.st3Btn} ↗</a>
@@ -606,13 +660,6 @@ function markup(url, language, invalidInput) {
             </div>
         </div>
     </footer>
-    <div class="palette-bar" role="group" aria-label="${t.palettesLabel}" data-palette-bar>
-        <button type="button" class="pal-btn is-active" data-palette="mint" aria-pressed="true"><span class="pal-dot pal-mint"></span>${t.pMint}</button>
-        <button type="button" class="pal-btn" data-palette="terracotta" aria-pressed="false"><span class="pal-dot pal-terra"></span>${t.pTerra}</button>
-        <button type="button" class="pal-btn" data-palette="cobalt" aria-pressed="false"><span class="pal-dot pal-cobalt"></span>${t.pCobalt}</button>
-        <button type="button" class="pal-btn" data-palette="lime" aria-pressed="false"><span class="pal-dot pal-lime"></span>${t.pLime}</button>
-        <button type="button" class="pal-btn" data-palette="lavender" aria-pressed="false"><span class="pal-dot pal-lav"></span>${t.pLav}</button>
-    </div>
 </body>
 </html>`;
 }

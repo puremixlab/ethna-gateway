@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { createHomepage, lookupDnslink } from "./home.mjs";
+import vm from "node:vm";
+import { createHomepage, lookupDnslink, siteDestination } from "./home.mjs";
 import { classifyGatewayError, renderErrorPage } from "./error-page.mjs";
 import { routeIpnsPath } from "../ipns-route.mjs";
 import { assetVersion, logoPath, shareImagePath } from "./theme.mjs";
@@ -28,16 +29,16 @@ test("serves both localized homepages and accepts HEAD", async () => {
     assert.equal(chinese.headers.get("Content-Language"), "zh-CN");
     const html = await chinese.text();
     assert.match(html, /ENS 与 IPNS 的<span class="h1-key">公共网关<\/span>/);
-    assert.match(html, /puremix\.eth 加上 na\.me，得到浏览器地址 puremix\.ethna\.me/);
-    assert.match(html, /href="https:\/\/puremix\.ethna\.me\/">puremix\.ethna\.me<\/a>/);
-    assert.match(html, /href="https:\/\/ethna\.me\/ipns\/puremix\.eth\/">ethna\.me\/ipns\/puremix\.eth<\/a>/);
-    assert.match(html, /保留 \/ipns\/puremix\.eth 路径/);
+    assert.match(html, /href="https:\/\/puremix\.ethna\.me\/"[^>]*>puremix\.ethna\.me<\/a>/);
+    assert.match(html, /href="https:\/\/ethna\.me\/ipns\/puremix\.eth\/"[^>]*>ethna\.me\/ipns\/puremix\.eth<\/a>/);
+    assert.match(html, /三种访问入口/);
+    assert.match(html, new RegExp(`href="https://ethna\\.me/ipns/${ipns}/"`));
 
     const english = request("/?lang=en", { headers: { "Accept-Language": "zh" } });
     assert.equal(english.headers.get("Content-Language"), "en");
     const englishHtml = await english.text();
     assert.match(englishHtml, /Public gateway for <span class="h1-key">ENS & IPNS<\/span>/);
-    assert.match(englishHtml, /Keeps \/ipns\/puremix\.eth in the address bar/);
+    assert.match(englishHtml, /Three live routes/);
     assert.equal(request("/", { method: "HEAD" }).body, null);
 });
 
@@ -98,7 +99,9 @@ test("serves only the homepage and its current assets", async () => {
     const font = request(`/_ethna/${assetVersion}/bricolage.woff2`);
     assert.equal(font.headers.get("Content-Type"), "font/woff2");
     assert.equal(font.headers.get("Access-Control-Allow-Origin"), "*");
+    assert.equal(font.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
     assert.deepEqual(new Uint8Array(await font.arrayBuffer()), new Uint8Array([1, 2, 3]));
+    assert.equal(request("/favicon.png").headers.get("Cache-Control"), "public, max-age=3600");
 });
 
 test("declares locale canonicals, a site name, and a public share image", async () => {
@@ -301,4 +304,66 @@ test("validates inline DNSLink lookup requests safely including multi-level ENS"
     assert.equal(payload.ok, true);
     assert.equal(payload.name, "kinpage.puremix.eth");
     assert.equal(payload.record, `dnslink=/ipns/${ipns}`);
+});
+
+test("keeps frontend destination() and backend siteDestination() validation in parity", () => {
+    const script = readFileSync(new URL("./home.js", import.meta.url), "utf8");
+    const sandbox = {
+        matchMedia: () => ({ matches: false, addEventListener: () => {} }),
+        document: {
+            querySelector: () => null,
+            querySelectorAll: () => [],
+            getElementById: () => null,
+            documentElement: { classList: { add: () => {} } },
+        },
+        window: {},
+    };
+    vm.runInNewContext(script, sandbox);
+    const peerId = "12D3KooWGRYZ3y7s2kL9y2kL9y2kL9y2kL9y2kL9y2kL9y2kL9y2";
+    const cases = [
+        "puremix.eth",
+        "Puremix.ETH/post/?a=b#notes",
+        "kinpage.puremix.eth",
+        "a.b.c.eth/docs/",
+        "/ipns/puremix.eth/",
+        "https://ethna.me/ipns/kinpage.puremix.eth/post/",
+        "ipns://kinpage.puremix.eth/post/",
+        ipns,
+        peerId,
+        `ipns://${ipns}/post/`,
+        "",
+        "https://example.org/",
+        "puremix.eth/../..",
+        "/ipns/puremix.eth/../..",
+        "kinpage.puremix.eth/../..",
+        ".eth",
+        "a..eth",
+        "-bad.eth",
+        "bad-.eth",
+        `${"a".repeat(60)}.${"b".repeat(60)}.${"c".repeat(60)}.${"d".repeat(60)}.eth`,
+        '"><b>example</b>',
+    ];
+    for (const input of cases) {
+        const backend = siteDestination(input)?.href ?? null;
+        const frontend = sandbox.destination(input)?.href ?? null;
+        assert.equal(frontend, backend, `parity mismatch for ${JSON.stringify(input)}`);
+    }
+});
+
+test("includes accessibility, preload, and error primary-action details", async () => {
+    const zhHtml = await request("/?lang=zh").text();
+    const enHtml = await request("/?lang=en").text();
+    assert.doesNotMatch(zhHtml, /rel="preload"[^>]*bricolage\.woff2/);
+    assert.match(enHtml, /rel="preload"[^>]*bricolage\.woff2/);
+    assert.match(zhHtml, /class="viz viz-sequence"/);
+    assert.match(zhHtml, /data-preview-live/);
+    assert.doesNotMatch(zhHtml, /data-preview[^>]*aria-live/);
+
+    const errUrl = new URL("https://ethna.me/ipns/bad.eth/");
+    const errHtml = await renderErrorPage(
+        new Request(errUrl, { headers: { Accept: "text/html", "Accept-Language": "zh-CN" } }),
+        errUrl,
+        { kind: "site-unreadable", status: 502, target: "bad.eth", prefill: "bad.eth" },
+    ).text();
+    assert.match(errHtml, /class="opt is-primary"/);
 });

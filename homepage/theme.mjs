@@ -1,6 +1,6 @@
 export const gatewayDomain = "ethna.me";
 export const gatewayOrigin = `https://${gatewayDomain}`;
-export const assetVersion = "v6";
+export const assetVersion = "v13";
 export const fontPath = `/_ethna/${assetVersion}/bricolage.woff2`;
 export const logoPath = `/_ethna/${assetVersion}/logo.svg`;
 export const shareImagePath = `/_ethna/${assetVersion}/social.png`;
@@ -48,7 +48,7 @@ export function baseCss(fontUrl) {
     font-display: swap;
 }
 :root {
-    color-scheme: light;
+    color-scheme: light dark;
     --paper: #eeede7;
     --paper-2: #e3e1d7;
     --white: #fbfaf6;
@@ -61,6 +61,20 @@ export function baseCss(fontUrl) {
     --display: "Bricolage Grotesque", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
     --text: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
     --mono: "Cascadia Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #141413;
+        --paper-2: #1c1c1a;
+        --white: #1e1e1c;
+        --ink: #ecebe4;
+        --soft: #a3a198;
+        --hair: rgba(236, 235, 228, 0.16);
+        --accent: #e86a42;
+        --accent-deep: #f0835f;
+        --alert: #f26c5a;
+    }
+    .mark img { filter: invert(0.92) hue-rotate(180deg); }
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -91,7 +105,6 @@ code { font-family: var(--mono); }
     white-space: nowrap;
 }
 
-.bar { }
 .bar-inner {
     display: flex;
     align-items: center;
@@ -155,7 +168,7 @@ code { font-family: var(--mono); }
     font: 500 1.12rem/1.3 var(--mono);
 }
 .field input:focus { outline: none; }
-.field input::placeholder { color: #8c8a82; opacity: 1; }
+.field input::placeholder { color: var(--soft); opacity: 0.72; }
 .field .btn { min-height: auto; padding-inline: 1.6rem; }
 .field-label { display: block; margin-bottom: 0.5rem; font: 500 0.82rem/1.4 var(--mono); }
 

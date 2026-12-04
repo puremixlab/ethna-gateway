@@ -174,12 +174,20 @@ const errorCss = `
 .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2rem, 5vw, 3rem); border-top: 1px solid var(--hair); }
 .opt { padding: 1rem 1.5rem 0.25rem 0; }
 .opt + .opt { padding-left: 1.5rem; border-left: 1px solid var(--hair); }
+.opt.is-primary { background: var(--white); border-top: 3px solid var(--accent); padding: 1rem 1.25rem 1.25rem; }
 .opt h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; font: 700 1.05rem/1.4 var(--text); }
 .opt p { margin-top: 0.45rem; font-size: 0.95rem; }
 .opt.is-no { color: var(--soft); }
 .opt .btn { margin-top: 1rem; }
 .err-form { max-width: 46rem; margin-top: 2.25rem; }
 .err-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.5rem; font-size: 0.95rem; }
+.err-links a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--hair);
+}
+.err-links a:hover { text-decoration-color: var(--accent); }
 .note { max-width: 44rem; margin-top: 2rem; font-size: 0.95rem; }
 .facts { max-width: 46rem; margin-top: 1rem; border-top: 1px solid var(--hair); }
 .facts div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding-block: 0.65rem; border-bottom: 1px solid var(--hair); }
@@ -189,6 +197,7 @@ const errorCss = `
 @media (max-width: 46rem) {
     .opts { grid-template-columns: 1fr; }
     .opt, .opt + .opt { padding: 0.9rem 0; border-left: 0; }
+    .opt.is-primary { padding: 1rem; }
     .opt + .opt { border-top: 1px solid var(--hair); }
     .opt .btn { width: 100%; }
     .facts div { grid-template-columns: 6.5rem minmax(0, 1fr); }
@@ -200,8 +209,8 @@ function langHref(url, code) {
     return escapeHtml(`${next.pathname}${next.search}`);
 }
 
-function option(name, [ok, text], t, extra = "") {
-    return `<li class="opt${ok ? "" : " is-no"}">
+function option(name, [ok, text], t, extra = "", primary = false) {
+    return `<li class="opt${ok ? "" : " is-no"}${primary ? " is-primary" : ""}">
                 <h2>${name}<span class="${ok ? "yes" : "no"}">${ok ? t.useful : t.useless}</span></h2>
                 <p>${text}</p>${ok ? extra : ""}
             </li>`;
@@ -281,7 +290,8 @@ export function renderErrorPage(request, url, options) {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#eeede7">
+    <meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
     <meta name="robots" content="noindex">
     <title>${status} · ${escapeHtml(k.title)} · ethna.me</title>
     ${iconLinks(assetOrigin)}
@@ -303,9 +313,9 @@ export function renderErrorPage(request, url, options) {
         <div class="attempt"><span>${t.attempt}</span><code>${escapeHtml(shown)}</code></div>
         <p class="err-what">${k.what}</p>
         <ol class="opts">
-            ${option(t.edit, k.edit, t)}
-            ${option(t.retry, k.retry, t, `<a class="btn btn-line" href="">${t.retryNow} <span aria-hidden="true">↻</span></a>`)}
-            ${option(t.later, k.later, t)}
+            ${option(t.edit, k.edit, t, `<a class="btn btn-line" href="#retry-address">${t.editLabel} <span aria-hidden="true">↓</span></a>`, k.edit[0])}
+            ${option(t.retry, k.retry, t, `<a class="btn btn-line" href="">${t.retryNow} <span aria-hidden="true">↻</span></a>`, !k.edit[0] && k.retry[0])}
+            ${option(t.later, k.later, t, "", !k.edit[0] && !k.retry[0] && k.later[0])}
         </ol>
         ${form}
         ${links.length ? `<p class="err-links">${links.join("")}</p>` : ""}

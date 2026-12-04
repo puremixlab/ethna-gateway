@@ -278,6 +278,9 @@ function markup(url, language, invalidInput) {
     <main id="main">
         <!-- 1. Centered Hero with pixel-block motif & mint-green keyword highlight -->
         <section class="wrap hero" aria-labelledby="page-title">
+            <div class="hero-globe-wrap" data-hero-globe aria-hidden="true">
+                <canvas class="hero-globe" width="420" height="420"></canvas>
+            </div>
             <svg class="hero-pixels" viewBox="0 0 280 56" width="280" height="56" fill="none" aria-hidden="true">
                 <rect x="20" y="18" width="12" height="12" fill="currentColor" opacity="0.14"/>
                 <rect x="44" y="6" width="12" height="12" fill="currentColor" opacity="0.22"/>
@@ -416,20 +419,26 @@ function markup(url, language, invalidInput) {
                 <h2 id="routes-title" class="band-title">${t.routesTitle}</h2>
                 <ol class="routes">
                     <li class="route-card" data-reveal>
-                        <span class="route-badge">A</span>
-                        <h3>${t.aName}</h3>
+                        <div class="route-head">
+                            <span class="route-badge">A</span>
+                            <h3>${t.aName}</h3>
+                        </div>
                         <a class="route-url" href="${exampleSite}">puremix.ethna.me</a>
                         <p>${t.aText}</p>
                     </li>
                     <li class="route-card" data-reveal>
-                        <span class="route-badge">B</span>
-                        <h3>${t.bName}</h3>
+                        <div class="route-head">
+                            <span class="route-badge">B</span>
+                            <h3>${t.bName}</h3>
+                        </div>
                         <a class="route-url" href="${examplePath}">ethna.me/ipns/puremix.eth</a>
                         <p>${t.bText}</p>
                     </li>
                     <li class="route-card" data-reveal>
-                        <span class="route-badge">C</span>
-                        <h3>${t.cName}</h3>
+                        <div class="route-head">
+                            <span class="route-badge">C</span>
+                            <h3>${t.cName}</h3>
+                        </div>
                         <a class="route-url" href="${exampleIpns}">ethna.me/ipns/${ipnsShort}</a>
                         <p>${t.cText}</p>
                     </li>
@@ -590,40 +599,46 @@ function markup(url, language, invalidInput) {
                 <h2 id="steps-title" class="band-title">${t.stepsTitle}</h2>
                 <ol class="steps-stack">
                     <li class="step-item" data-reveal>
-                        <div class="step-ico" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
-                                <path fill="currentColor" d="M3 5h18v1h2v12h-2v1H3v-1H1V6h2Z"/>
-                                <path fill="var(--mint, #c3efd7)" d="M4 7h16v1h1v8h-1v1H4v-1H3V8h1Z"/>
-                                <path fill="currentColor" d="M5 11h3v2H5zm4 0h3v2H9zm5-3h6v2h-2v4h2v2h-6v-2h2v-4h-2Z"/>
-                            </svg>
+                        <div class="step-head">
+                            <div class="step-ico" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
+                                    <path fill="currentColor" d="M3 5h18v1h2v12h-2v1H3v-1H1V6h2Z"/>
+                                    <path fill="var(--mint, #c3efd7)" d="M4 7h16v1h1v8h-1v1H4v-1H3V8h1Z"/>
+                                    <path fill="currentColor" d="M5 11h3v2H5zm4 0h3v2H9zm5-3h6v2h-2v4h2v2h-6v-2h2v-4h-2Z"/>
+                                </svg>
+                            </div>
+                            <h3>${t.st1Title}</h3>
                         </div>
-                        <h3>${t.st1Title}</h3>
                         <p>${t.st1Text}</p>
                         <a class="limo-cta limo-cta-white" href="#site-address">${t.st1Btn}</a>
                     </li>
                     <li class="step-item" data-reveal>
-                        <div class="step-ico" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
-                                <path fill="currentColor" d="M9 1h6v3h2V3h3v2h1v2h-1v2h3v6h-3v2h1v2h-1v2h-3v-1h-2v3H9v-3H7v1H4v-2H3v-2h1v-2H1V9h3V7H3V5h1V3h3v1h2Z"/>
-                                <path fill="var(--mint, #c3efd7)" d="M9 5h6v1h3v3h1v6h-1v3h-3v1H9v-1H6v-3H5V9h1V6h3Z"/>
-                                <path fill="currentColor" d="M10 8h4v1h1v1h1v4h-1v1h-1v1h-4v-1H9v-1H8v-4h1V9h1Z"/>
-                                <rect x="10" y="10" width="4" height="4" fill="var(--peach, #f7cbb2)"/>
-                            </svg>
+                        <div class="step-head">
+                            <div class="step-ico" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
+                                    <path fill="currentColor" d="M9 1h6v3h2V3h3v2h1v2h-1v2h3v6h-3v2h1v2h-1v2h-3v-1h-2v3H9v-3H7v1H4v-2H3v-2h1v-2H1V9h3V7H3V5h1V3h3v1h2Z"/>
+                                    <path fill="var(--mint, #c3efd7)" d="M9 5h6v1h3v3h1v6h-1v3h-3v1H9v-1H6v-3H5V9h1V6h3Z"/>
+                                    <path fill="currentColor" d="M10 8h4v1h1v1h1v4h-1v1h-1v1h-4v-1H9v-1H8v-4h1V9h1Z"/>
+                                    <rect x="10" y="10" width="4" height="4" fill="var(--peach, #f7cbb2)"/>
+                                </svg>
+                            </div>
+                            <h3>${t.st2Title}</h3>
                         </div>
-                        <h3>${t.st2Title}</h3>
                         <p>${t.st2Text}</p>
                         <a class="limo-cta limo-cta-white" href="#how">${t.st2Btn}</a>
                     </li>
                     <li class="step-item" data-reveal>
-                        <div class="step-ico" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
-                                <path fill="currentColor" d="M9 2h6v1h2v2h2v6h-2V6h-2V4H9v2H7v5H5V5h2V3h2Z"/>
-                                <path fill="currentColor" d="M4 10h16v1h1v10h-1v1H4v-1H3V11h1Z"/>
-                                <path fill="var(--mint, #c3efd7)" d="M5 12h14v8H5Z"/>
-                                <path fill="currentColor" d="M15 13h3v2h-2v1h-1v1h-1v2h-3v-1h-1v-1H8v-2h3v1h2v-1h1v-1h1Z"/>
-                            </svg>
+                        <div class="step-head">
+                            <div class="step-ico" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">
+                                    <path fill="currentColor" d="M9 2h6v1h2v2h2v6h-2V6h-2V4H9v2H7v5H5V5h2V3h2Z"/>
+                                    <path fill="currentColor" d="M4 10h16v1h1v10h-1v1H4v-1H3V11h1Z"/>
+                                    <path fill="var(--mint, #c3efd7)" d="M5 12h14v8H5Z"/>
+                                    <path fill="currentColor" d="M15 13h3v2h-2v1h-1v1h-1v2h-3v-1h-1v-1H8v-2h3v1h2v-1h1v-1h1Z"/>
+                                </svg>
+                            </div>
+                            <h3>${t.st3Title}</h3>
                         </div>
-                        <h3>${t.st3Title}</h3>
                         <p>${t.st3Text}</p>
                         <a class="limo-cta limo-cta-white" href="${exampleSite}">${t.st3Btn} ↗</a>
                     </li>

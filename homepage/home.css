@@ -136,6 +136,8 @@
 
 /* 1. Centered Hero */
 .hero {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -144,12 +146,26 @@
     padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem);
 }
 .hero-pixels {
+    position: relative;
+    z-index: 1;
     width: min(17.5rem, 80%);
     height: auto;
     margin-bottom: 1.25rem;
     color: var(--ink);
+    transition: opacity 240ms ease, transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-.hero-main { width: min(56rem, 100%); }
+.hero-main {
+    position: relative;
+    z-index: 1;
+    width: min(56rem, 100%);
+    transition: opacity 240ms ease, transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hero.is-launching .hero-pixels,
+.hero.is-launching .hero-main {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+    pointer-events: none;
+}
 h1 {
     margin-inline: auto;
     max-width: 22ch;
@@ -273,6 +289,31 @@ h1 {
 .examples a:hover { color: var(--accent-deep); text-decoration-color: var(--accent-deep); }
 .examples .example-go { color: var(--soft); text-decoration: none; }
 
+/* Hero simulated pixel-dot globe (background layer behind hero copy) */
+.hero-globe-wrap {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(440px, 86vw);
+    height: min(440px, 86vw);
+    z-index: 0;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    opacity: 0.16;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+}
+.hero-globe {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.hero.is-launching .hero-globe-wrap {
+    z-index: 2;
+    opacity: 1;
+    transform: scale(1.14);
+}
+
 /* 2. Protocol Strip Bar */
 .proto-wrap { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
 .proto-bar {
@@ -363,10 +404,16 @@ h1 {
     transition: transform 140ms ease, border-color 140ms ease;
 }
 .route-card:hover { transform: translateY(-2px); border-color: var(--mint-band); }
+.route-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
 .route-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: none;
     width: 1.9rem;
     height: 1.9rem;
     border-radius: 6px;
@@ -374,7 +421,7 @@ h1 {
     color: #000000;
     font: 800 0.9rem/1 var(--mono);
 }
-.route-card h3 { font: 700 1.05rem/1.35 var(--display); color: #ffffff; }
+.route-card h3 { margin: 0; white-space: nowrap; font: 700 1.05rem/1.35 var(--display); color: #ffffff; }
 .route-url {
     font: 600 0.9rem/1.4 var(--mono);
     color: var(--mint-band);
@@ -577,19 +624,26 @@ h1 {
     box-shadow: 4px 4px 0 var(--shadow);
 }
 .step-item .limo-cta { margin-top: auto; }
+.step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+}
 .step-ico {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 3rem;
-    height: 3rem;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 2px solid var(--ink);
     border-radius: 50%;
     background: var(--white);
     font: 800 0.92rem/1 var(--mono);
     box-shadow: 2px 2px 0 var(--shadow);
 }
-.step-item h3 { font: 800 1.25rem/1.3 var(--display); }
+.step-item h3 { margin: 0; font: 800 1.2rem/1.3 var(--display); }
 .step-item p { font: 400 0.9rem/1.6 var(--mono); opacity: 0.85; }
 
 /* 7. Rounded Card Footer */

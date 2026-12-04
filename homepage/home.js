@@ -744,3 +744,253 @@ if (scene) {
         mountScene();
     }
 }
+
+// 5. Hero simulated pixel-dot globe + launch transition on open
+const heroSection = document.querySelector(".hero");
+const heroGlobeWrap = document.querySelector("[data-hero-globe]");
+const openForm = document.querySelector("form[data-open]");
+if (heroSection && heroGlobeWrap) {
+    const canvas = heroGlobeWrap.querySelector("canvas");
+    const ctx = canvas?.getContext("2d");
+    if (canvas && ctx) {
+        const size = 420;
+        const cx = size / 2;
+        const cy = size / 2;
+        const radius = 152;
+        const tiltX = 0.28;
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        const points = [];
+        const total = 150;
+        for (let i = 0; i < total; i += 1) {
+            const y = 1 - (i / (total - 1)) * 2;
+            const r = Math.sqrt(Math.max(0, 1 - y * y));
+            const theta = goldenAngle * i;
+            points.push({
+                x: Math.cos(theta) * r,
+                y,
+                z: Math.sin(theta) * r,
+                kind: i % 29 === 5 ? "mint" : i % 37 === 11 ? "peach" : "ink",
+            });
+        }
+        const ring = [];
+        const ringCount = 26;
+        for (let i = 0; i < ringCount; i += 1) {
+            const a = (i / ringCount) * Math.PI * 2;
+            ring.push({ x: Math.cos(a) * 1.28, y: Math.sin(a) * 0.26, z: Math.sin(a) * 1.28 });
+        }
+
+        const angle = 0.45;
+        let visible = true;
+        let rafId = 0;
+        let launching = false;
+        let launchStart = 0;
+
+        const themeColors = () => {
+            const cs = getComputedStyle(document.documentElement);
+            return {
+                ink: cs.getPropertyValue("--ink").trim() || "#111111",
+                mint: cs.getPropertyValue("--mint").trim() || "#c3efd7",
+                peach: cs.getPropertyValue("--peach").trim() || "#f7cbb2",
+                accent: cs.getPropertyValue("--accent-deep").trim() || "#0b5d3b",
+            };
+        };
+
+        const syncDpr = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const target = Math.round(size * dpr);
+            if (canvas.width !== target || canvas.height !== target) {
+                canvas.width = target;
+                canvas.height = target;
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        const drawFrame = (now) => {
+            syncDpr();
+            ctx.clearRect(0, 0, size, size);
+            const colors = themeColors();
+            const cosY = Math.cos(angle);
+            const sinY = Math.sin(angle);
+            const cosX = Math.cos(tiltX);
+            const sinX = Math.sin(tiltX);
+
+            const projected = [];
+            for (const p of points) {
+                const x1 = p.x * cosY - p.z * sinY;
+                const z1 = p.x * sinY + p.z * cosY;
+                const y2 = p.y * cosX - z1 * sinX;
+                const z2 = p.y * sinX + z1 * cosX;
+                projected.push({
+                    sx: cx + x1 * radius,
+                    sy: cy + y2 * radius,
+                    z: z2,
+                    kind: p.kind,
+                    isRing: false,
+                });
+            }
+            for (const p of ring) {
+                const x1 = p.x * cosY - p.z * sinY;
+                const z1 = p.x * sinY + p.z * cosY;
+                const y2 = p.y * cosX - z1 * sinX;
+                const z2 = p.y * sinX + z1 * cosX;
+                projected.push({
+                    sx: cx + x1 * radius,
+                    sy: cy + y2 * radius,
+                    z: z2,
+                    kind: "ring",
+                    isRing: true,
+                });
+            }
+            projected.sort((a, b) => a.z - b.z);
+
+            for (const pt of projected) {
+                if (pt.isRing) {
+                    const ringAlpha = pt.z < 0 ? 0.04 : 0.08 + pt.z * 0.14;
+                    ctx.globalAlpha = launching ? Math.min(0.65, ringAlpha * 2.6) : ringAlpha;
+                    ctx.fillStyle = colors.accent;
+                    ctx.fillRect(pt.sx - 1, pt.sy - 1, 2, 2);
+                    continue;
+                }
+                const px = pt.z > 0.35 ? 5.5 : pt.z > -0.15 ? 4 : 2.5;
+                const dotAlpha = pt.z < 0
+                    ? Math.max(0.03, 0.18 + pt.z * 0.15)
+                    : Math.min(0.88, 0.2 + pt.z * 0.68);
+                ctx.globalAlpha = dotAlpha;
+                if (pt.kind === "mint") {
+                    ctx.fillStyle = colors.mint;
+                    ctx.fillRect(pt.sx - 3, pt.sy - 3, 6.5, 6.5);
+                    ctx.strokeStyle = colors.ink;
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(pt.sx - 3, pt.sy - 3, 6.5, 6.5);
+                } else if (pt.kind === "peach") {
+                    ctx.fillStyle = colors.peach;
+                    ctx.fillRect(pt.sx - 3, pt.sy - 3, 6.5, 6.5);
+                    ctx.strokeStyle = colors.ink;
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(pt.sx - 3, pt.sy - 3, 6.5, 6.5);
+                } else {
+                    ctx.fillStyle = colors.ink;
+                    ctx.fillRect(pt.sx - px / 2, pt.sy - px / 2, px, px);
+                }
+            }
+
+            // Pick two front-hemisphere nodes for the request signal arc
+            const frontNodes = projected.filter((pt) => !pt.isRing && pt.z > 0.28 && (pt.kind === "mint" || pt.kind === "peach"));
+            const srcNode = frontNodes[0] || { sx: cx - radius * 0.42, sy: cy + radius * 0.18 };
+            const dstNode = frontNodes[frontNodes.length - 1] || { sx: cx + radius * 0.44, sy: cy - radius * 0.24 };
+            const midX = (srcNode.sx + dstNode.sx) * 0.5;
+            const midY = (srcNode.sy + dstNode.sy) * 0.5 - radius * 0.36;
+
+            // Static subtle arc between request source and gateway node
+            ctx.save();
+            ctx.globalAlpha = launching ? 0.55 : 0.28;
+            ctx.strokeStyle = colors.accent;
+            ctx.lineWidth = launching ? 1.8 : 1.2;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(srcNode.sx, srcNode.sy);
+            ctx.quadraticCurveTo(midX, midY, dstNode.sx, dstNode.sy);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Traveling request signal along the arc
+            const sigT = launching
+                ? Math.min(1, (now - launchStart) / 420)
+                : ((now % 3400) / 3400);
+            const invT = 1 - sigT;
+            const sigX = invT * invT * srcNode.sx + 2 * invT * sigT * midX + sigT * sigT * dstNode.sx;
+            const sigY = invT * invT * srcNode.sy + 2 * invT * sigT * midY + sigT * sigT * dstNode.sy;
+
+            ctx.globalAlpha = launching ? 0.95 : 0.75;
+            ctx.fillStyle = colors.accent;
+            ctx.fillRect(sigX - 2.5, sigY - 2.5, 5, 5);
+
+            // Soft arrival ripple at destination node
+            const rippleT = launching
+                ? Math.max(0, Math.min(1, (now - launchStart - 300) / 500))
+                : Math.max(0, (sigT - 0.72) / 0.28);
+            if (rippleT > 0 && rippleT < 1) {
+                ctx.globalAlpha = (1 - rippleT) * (launching ? 0.9 : 0.55);
+                ctx.strokeStyle = colors.accent;
+                ctx.lineWidth = launching ? 2 : 1.5;
+                ctx.beginPath();
+                ctx.arc(dstNode.sx, dstNode.sy, 4 + rippleT * (launching ? 28 : 14), 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            if (launching) {
+                const elapsed = now - launchStart;
+                if (elapsed > 140) {
+                    const p1 = Math.min(1, (elapsed - 140) / 620);
+                    ctx.globalAlpha = (1 - p1) * 0.85;
+                    ctx.strokeStyle = colors.accent;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius + p1 * 56, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+            }
+            ctx.globalAlpha = 1;
+        };
+
+        const tick = (now) => {
+            rafId = 0;
+            if (!visible && !launching) {
+                return;
+            }
+            drawFrame(now);
+            if (!reduced.matches || launching) {
+                rafId = requestAnimationFrame(tick);
+            }
+        };
+
+        const startLoop = () => {
+            if (!rafId && !reduced.matches) {
+                rafId = requestAnimationFrame(tick);
+            }
+        };
+
+        drawFrame(performance.now());
+        if (!reduced.matches) {
+            startLoop();
+        }
+
+        if ("IntersectionObserver" in window) {
+            const obs = new IntersectionObserver((entries) => {
+                visible = entries.some((entry) => entry.isIntersecting);
+                if (visible) {
+                    startLoop();
+                }
+            }, { threshold: 0.05 });
+            obs.observe(heroGlobeWrap);
+        }
+
+        window.addEventListener("pageshow", () => {
+            launching = false;
+            heroSection.classList.remove("is-launching");
+            drawFrame(performance.now());
+            startLoop();
+        });
+
+        if (openForm && input) {
+            openForm.addEventListener("submit", (event) => {
+                if (launching || reduced.matches) {
+                    return;
+                }
+                const target = destination(input.value);
+                if (!target) {
+                    return;
+                }
+                event.preventDefault();
+                launching = true;
+                launchStart = performance.now();
+                heroSection.classList.add("is-launching");
+                startLoop();
+                window.setTimeout(() => {
+                    HTMLFormElement.prototype.submit.call(openForm);
+                }, 820);
+            });
+        }
+    }
+}

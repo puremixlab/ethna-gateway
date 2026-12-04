@@ -1,4 +1,4 @@
-import { ensName, ipnsName } from "../ipns-route.mjs";
+import { ipnsName, isValidEnsName, singleEnsName } from "../ipns-route.mjs";
 import {
     appleTouchIconPath, assetVersion, baseCss, brandHtml, escapeHtml, faviconIcoPath, faviconPath, fontPath,
     gatewayDomain, gatewayOrigin, iconLinks, langSwitchHtml, languageFor, logoPath, shareImagePath,
@@ -35,7 +35,7 @@ const copy = {
         cannotOpen: "无法识别",
         invalidHint: "支持 puremix.eth、k51q… 或 /ipns/ 路径。",
         invalidTitle: "地址无法识别。",
-        invalid: "请输入单级 .eth 名称、原生 IPNS 名称或 /ipns/ 路径。",
+        invalid: "请输入 .eth 名称（含多级子域）、原生 IPNS 名称或 /ipns/ 路径。",
         examples: "试试：",
         eqTitle: "网关转换",
         eqReplay: "重播",
@@ -58,7 +58,7 @@ const copy = {
         aBar: "puremix.ethna.me/…",
         aAccepts: "单级 .eth 名称",
         bBar: "ethna.me/ipns/puremix.eth/…",
-        bAccepts: ".eth 与原生 IPNS",
+        bAccepts: "多级 .eth 与原生 IPNS",
         native: "原生 IPNS：",
         howNo: "02",
         howKicker: "解析过程",
@@ -122,7 +122,7 @@ const copy = {
         cannotOpen: "Invalid",
         invalidHint: "Try puremix.eth, k51q…, or /ipns/.",
         invalidTitle: "Address not recognized.",
-        invalid: "Enter a single-label .eth name, native IPNS name, or /ipns/ path.",
+        invalid: "Enter a .eth name (including subdomains), native IPNS name, or /ipns/ path.",
         examples: "Try:",
         eqTitle: "How it maps",
         eqReplay: "Replay",
@@ -145,7 +145,7 @@ const copy = {
         aBar: "puremix.ethna.me/…",
         aAccepts: "Single-label .eth",
         bBar: "ethna.me/ipns/puremix.eth/…",
-        bAccepts: ".eth & native IPNS",
+        bAccepts: "Multi-level .eth & IPNS",
         native: "Native IPNS: ",
         howNo: "02",
         howKicker: "Resolution",
@@ -202,16 +202,17 @@ function siteDestination(input) {
     if (!name) {
         return null;
     }
-    const label = name.match(ensName)?.[1].toLowerCase();
-    if (!label && (!ipnsName.test(name) || (!pathPrefix && name.length < 32))) {
+    const isEns = isValidEnsName(name);
+    const singleLabel = name.match(singleEnsName)?.[1].toLowerCase();
+    if (!isEns && (!ipnsName.test(name) || (!pathPrefix && name.length < 32))) {
         return null;
     }
 
     const tail = suffix.startsWith("/") ? suffix : `/${suffix}`;
-    if (label && !pathPrefix) {
-        return new URL(`https://${label}.${gatewayDomain}${tail}`);
+    if (singleLabel && !pathPrefix) {
+        return new URL(`https://${singleLabel}.${gatewayDomain}${tail}`);
     }
-    const sitePath = `/ipns/${label ? `${label}.eth` : name}`;
+    const sitePath = `/ipns/${isEns ? name.toLowerCase() : name}`;
     const target = new URL(`${origin}${sitePath}${tail}`);
     return target.pathname.startsWith(`${sitePath}/`) ? target : null;
 }
@@ -505,14 +506,13 @@ export async function lookupDnslink(request, url, originToken) {
         });
     }
     const raw = (url.searchParams.get("name") || "puremix.eth").trim().toLowerCase();
-    const match = raw.match(ensName);
-    if (!match) {
+    if (!isValidEnsName(raw)) {
         return new Response(JSON.stringify({ ok: false, error: "invalid_name" }), {
             status: 400,
             headers: jsonHeaders,
         });
     }
-    const name = `${match[1]}.eth`;
+    const name = raw;
     const query = `_dnslink.${name}`;
     const target = `https://dns.${gatewayDomain}/dns-query?name=${encodeURIComponent(query)}&type=TXT`;
     const headers = { Accept: "application/dns-json" };

@@ -2,13 +2,19 @@ import { classifyGatewayError, gatewayDomain, renderErrorPage, wantsHtml } from 
 
 export { gatewayDomain };
 
-export const ensName = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.eth$/i;
+export const singleEnsName = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.eth$/i;
+export const ensName = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*)\.eth$/i;
 export const ipnsName = /^[A-Za-z0-9]{2,128}$/;
+const maxEnsNameLength = 244;
 const canonicalIpnsRedirect = /^https:\/\/(k[0-9a-z]{50,62})\.ipns\.localhost\/$/;
 const forwardedHeaders = [
     "Accept", "Accept-Language", "If-Match", "If-Modified-Since",
     "If-None-Match", "If-Unmodified-Since", "If-Range", "Range",
 ];
+
+export function isValidEnsName(name) {
+    return typeof name === "string" && name.length <= maxEnsNameLength && ensName.test(name);
+}
 
 export function isIpnsLabel(label) {
     if (!/^k[1-9a-z][0-9a-z]{49,61}$/.test(label)) {
@@ -56,14 +62,44 @@ function resolveWebUrl(value, base) {
     return url.protocol === "https:" || url.protocol === "http:" ? url : null;
 }
 
-function rewritePage(response, target, root) {
+function rewriteSrcset(value, target, root) {
+    if (!value || /^\s*data:/i.test(value)) {
+        return value;
+    }
+    return value.split(",").map((entry) => {
+        const trimmed = entry.trim();
+        if (!trimmed) {
+            return entry;
+        }
+        const match = /^(\S+)([\s\S]*)$/.exec(trimmed);
+        if (!match) {
+            return entry;
+        }
+        const destination = resolveWebUrl(match[1], target);
+        if (destination?.host !== target.host) {
+            return trimmed;
+        }
+        return `${gatewayUrl(root, destination)}${match[2]}`;
+    }).join(", ");
+}
+
+function rewritePage(response, target, root, pathOnly) {
     const attributeEscapes = { "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" };
-    const base = target.href.replace(/[&"<>]/g, (character) => attributeEscapes[character]);
-    const navigation = (attribute) => ({
+    const baseUrl = pathOnly ? gatewayUrl(root, target) : target.href;
+    const base = baseUrl.replace(/[&"<>]/g, (character) => attributeEscapes[character]);
+    const rewriteAttr = (attribute) => ({
         element(element) {
             const destination = resolveWebUrl(element.getAttribute(attribute), target);
             if (destination?.host === target.host) {
                 element.setAttribute(attribute, gatewayUrl(root, destination));
+            }
+        },
+    });
+    const rewriteSrcsetAttr = () => ({
+        element(element) {
+            const current = element.getAttribute("srcset");
+            if (current) {
+                element.setAttribute("srcset", rewriteSrcset(current, target, root));
             }
         },
     });
@@ -72,19 +108,37 @@ function rewritePage(response, target, root) {
         response.headers.delete(header);
     }
 
-    return new HTMLRewriter()
+    let rewriter = new HTMLRewriter()
         .on("head", { element: (head) => head.prepend(`<base href="${base}">`, { html: true }) })
-        .on("a[href]", navigation("href"))
-        .on("area[href]", navigation("href"))
-        .on("form[action]", navigation("action"))
-        .transform(response);
+        .on("a[href]", rewriteAttr("href"))
+        .on("area[href]", rewriteAttr("href"))
+        .on("form[action]", rewriteAttr("action"));
+
+    if (pathOnly) {
+        rewriter = rewriter
+            .on("link[href]", rewriteAttr("href"))
+            .on("script[src]", rewriteAttr("src"))
+            .on("img[src]", rewriteAttr("src"))
+            .on("source[src]", rewriteAttr("src"))
+            .on("video[src]", rewriteAttr("src"))
+            .on("video[poster]", rewriteAttr("poster"))
+            .on("audio[src]", rewriteAttr("src"))
+            .on("iframe[src]", rewriteAttr("src"))
+            .on("embed[src]", rewriteAttr("src"))
+            .on("object[data]", rewriteAttr("data"))
+            .on("img[srcset]", rewriteSrcsetAttr())
+            .on("source[srcset]", rewriteSrcsetAttr());
+    }
+
+    return rewriter.transform(response);
 }
 
-async function serveSite(request, url, root, label, path, query, originToken) {
-    const target = new URL(`https://${label}.${gatewayDomain}/`);
+async function serveSite(request, url, root, { label = "", ensHost = "" }, path, query, originToken) {
+    const pathOnly = Boolean(ensHost);
+    const target = new URL(pathOnly ? `https://${gatewayDomain}/` : `https://${label}.${gatewayDomain}/`);
     target.pathname = path || "/";
     target.search = query;
-    const isEns = ensName.test(root);
+    const isEns = isValidEnsName(root);
     const displayTarget = `/ipns/${root}${path || "/"}`;
 
     const headers = new Headers({ "X-Ethna-Origin-Token": originToken });
@@ -94,7 +148,9 @@ async function serveSite(request, url, root, label, path, query, originToken) {
             headers.set(name, value);
         }
     }
-    if (isIpnsLabel(label)) {
+    if (pathOnly) {
+        headers.set("X-Ethna-Ens-Name", ensHost);
+    } else if (isIpnsLabel(label)) {
         headers.set("X-Ethna-Ipns-Name", label);
     }
 
@@ -108,8 +164,8 @@ async function serveSite(request, url, root, label, path, query, originToken) {
             target: displayTarget,
             prefill: root,
             ensNameForDnslink: isEns ? root.toLowerCase() : "",
-            alternateRouteUrl: target.href,
-            alternateRouteKind: "subdomain",
+            alternateRouteUrl: pathOnly ? "" : target.href,
+            alternateRouteKind: pathOnly ? "" : "subdomain",
         });
     }
 
@@ -122,8 +178,8 @@ async function serveSite(request, url, root, label, path, query, originToken) {
             target: displayTarget,
             prefill: root,
             ensNameForDnslink: isEns ? root.toLowerCase() : "",
-            alternateRouteUrl: kind === "site-unreadable" ? target.href : "",
-            alternateRouteKind: "subdomain",
+            alternateRouteUrl: !pathOnly && kind === "site-unreadable" ? target.href : "",
+            alternateRouteKind: pathOnly ? "" : "subdomain",
         });
     }
 
@@ -157,7 +213,7 @@ async function serveSite(request, url, root, label, path, query, originToken) {
     const contentType = response.headers.get("Content-Type") ?? "";
     const disposition = response.headers.get("Content-Disposition") ?? "";
     if (response.body && response.status !== 206 && /^text\/html(?:\s*;|$)/i.test(contentType) && !/^attachment\b/i.test(disposition)) {
-        return rewritePage(response, target, root);
+        return rewritePage(response, target, root, pathOnly);
     }
     return response;
 }
@@ -193,12 +249,15 @@ export async function routeIpnsPath(request, url, originToken) {
         });
     }
 
-    const ens = root.match(ensName);
-    if (ens) {
-        return serveSite(request, url, root, ens[1].toLowerCase(), path, url.search, originToken);
+    if (isValidEnsName(root)) {
+        const single = root.match(singleEnsName);
+        if (single) {
+            return serveSite(request, url, root, { label: single[1].toLowerCase() }, path, url.search, originToken);
+        }
+        return serveSite(request, url, root, { ensHost: root.toLowerCase() }, path, url.search, originToken);
     }
     if (isIpnsLabel(root)) {
-        return serveSite(request, url, root, root, path, url.search, originToken);
+        return serveSite(request, url, root, { label: root }, path, url.search, originToken);
     }
     if (!ipnsName.test(root)) {
         return renderErrorPage(request, url, {
@@ -245,5 +304,5 @@ export async function routeIpnsPath(request, url, originToken) {
             prefill: root,
         });
     }
-    return serveSite(request, url, root, label, path, url.search, originToken);
+    return serveSite(request, url, root, { label }, path, url.search, originToken);
 }

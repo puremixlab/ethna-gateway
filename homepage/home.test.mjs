@@ -42,12 +42,20 @@ test("serves both localized homepages and accepts HEAD", async () => {
 });
 
 test("converts ENS and IPNS addresses into gateway URLs", () => {
+    const peerId = "12D3KooWGRYZ3y7s2kL9y2kL9y2kL9y2kL9y2kL9y2kL9y2kL9y2";
     const inputs = [
         ["Puremix.ETH", "https://puremix.ethna.me/"],
         ["puremix.eth/post/?a=b#notes", "https://puremix.ethna.me/post/?a=b#notes"],
+        ["kinpage.puremix.eth", "https://ethna.me/ipns/kinpage.puremix.eth/"],
+        ["Kinpage.Puremix.ETH/post/?a=b#notes", "https://ethna.me/ipns/kinpage.puremix.eth/post/?a=b#notes"],
+        ["a.b.c.eth", "https://ethna.me/ipns/a.b.c.eth/"],
         ["/ipns/puremix.eth/", "https://ethna.me/ipns/puremix.eth/"],
+        ["/ipns/kinpage.puremix.eth/", "https://ethna.me/ipns/kinpage.puremix.eth/"],
         ["https://ethna.me/ipns/puremix.eth/post/", "https://ethna.me/ipns/puremix.eth/post/"],
+        ["https://ethna.me/ipns/kinpage.puremix.eth/post/", "https://ethna.me/ipns/kinpage.puremix.eth/post/"],
+        ["ipns://kinpage.puremix.eth/post/", "https://ethna.me/ipns/kinpage.puremix.eth/post/"],
         [ipns, "https://ethna.me/ipns/" + ipns + "/"],
+        [peerId, "https://ethna.me/ipns/" + peerId + "/"],
         ["ipns://" + ipns + "/post/", "https://ethna.me/ipns/" + ipns + "/post/"],
     ];
     for (const [input, destination] of inputs) {
@@ -58,7 +66,19 @@ test("converts ENS and IPNS addresses into gateway URLs", () => {
 });
 
 test("shows a safe error instead of navigating to an invalid destination", async () => {
-    for (const input of ["", "https://example.org/", "/ipns/puremix.eth/../..", '"><b>example</b>']) {
+    const tooLongEns = `${"a".repeat(60)}.${"b".repeat(60)}.${"c".repeat(60)}.${"d".repeat(60)}.eth`;
+    for (const input of [
+        "",
+        "https://example.org/",
+        "/ipns/puremix.eth/../..",
+        "kinpage.puremix.eth/../..",
+        ".eth",
+        "a..eth",
+        "-bad.eth",
+        "bad-.eth",
+        tooLongEns,
+        '"><b>example</b>',
+    ]) {
         const response = request("/?site=" + encodeURIComponent(input));
         assert.equal(response.status, 400, input);
         assert.equal(response.headers.get("Location"), null);
@@ -191,7 +211,72 @@ test("classifies upstream gateway errors and returns unified HTML from routeIpns
     assert.match(plainRes.headers.get("Content-Type"), /^text\/plain/);
 });
 
-test("validates inline DNSLink lookup requests safely", async () => {
+test("routes multi-level ENS names through the root origin with X-Ethna-Ens-Name", async (t) => {
+    const calls = [];
+    t.mock.method(globalThis, "fetch", async (target, init) => {
+        calls.push({ url: target.href, method: init.method, headers: init.headers });
+        if (target.pathname === "/redirect") {
+            return new Response(null, { status: 301, headers: { Location: "/posts/1/" } });
+        }
+        return new Response("kinpage ok", {
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+    });
+
+    const url = new URL("https://ethna.me/ipns/Kinpage.Puremix.ETH/posts/1/?v=2");
+    const response = await routeIpnsPath(new Request(url), url, "test-token");
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), "kinpage ok");
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, "https://ethna.me/posts/1/?v=2");
+    assert.equal(calls[0].headers.get("X-Ethna-Origin-Token"), "test-token");
+    assert.equal(calls[0].headers.get("X-Ethna-Ens-Name"), "kinpage.puremix.eth");
+    assert.equal(calls[0].headers.get("X-Ethna-Ipns-Name"), null);
+
+    const redirectUrl = new URL("https://ethna.me/ipns/kinpage.puremix.eth/redirect");
+    const redirectRes = await routeIpnsPath(new Request(redirectUrl), redirectUrl, "test-token");
+    assert.equal(redirectRes.status, 301);
+    assert.equal(redirectRes.headers.get("Location"), "https://ethna.me/ipns/kinpage.puremix.eth/posts/1/");
+});
+
+test("routes canonical and non-canonical native IPNS addresses", async (t) => {
+    const calls = [];
+    t.mock.method(globalThis, "fetch", async (target, init) => {
+        calls.push({ url: target.href, method: init.method, headers: new Headers(init.headers) });
+        if (init.method === "HEAD" && target.pathname.startsWith("/ipns/")) {
+            return new Response(null, {
+                status: 301,
+                headers: { Location: `https://${ipns}.ipns.localhost/` },
+            });
+        }
+        return new Response("native ipns ok", {
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+    });
+
+    const directUrl = new URL(`https://ethna.me/ipns/${ipns}/index.txt`);
+    const directRes = await routeIpnsPath(new Request(directUrl), directUrl, "test-token");
+    assert.equal(directRes.status, 200);
+    assert.equal(await directRes.text(), "native ipns ok");
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, `https://${ipns}.ethna.me/index.txt`);
+    assert.equal(calls[0].headers.get("X-Ethna-Ipns-Name"), ipns);
+    assert.equal(calls[0].headers.get("X-Ethna-Ens-Name"), null);
+
+    calls.length = 0;
+    const peerId = "12D3KooWGRYZ3y7s2kL9y2kL9y2kL9y2kL9y2kL9y2kL9y2kL9y2";
+    const peerUrl = new URL(`https://ethna.me/ipns/${peerId}/docs/`);
+    const peerRes = await routeIpnsPath(new Request(peerUrl), peerUrl, "test-token");
+    assert.equal(peerRes.status, 200);
+    assert.equal(await peerRes.text(), "native ipns ok");
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].method, "HEAD");
+    assert.equal(calls[0].url, `https://ethna.me/ipns/${peerId}/`);
+    assert.equal(calls[1].url, `https://${ipns}.ethna.me/docs/`);
+    assert.equal(calls[1].headers.get("X-Ethna-Ipns-Name"), ipns);
+});
+
+test("validates inline DNSLink lookup requests safely including multi-level ENS", async (t) => {
     const badNameUrl = new URL("https://ethna.me/_api/dnslink?name=example.com");
     const badName = await lookupDnslink(new Request(badNameUrl), badNameUrl, "token");
     assert.equal(badName.status, 400);
@@ -199,4 +284,21 @@ test("validates inline DNSLink lookup requests safely", async () => {
     const postUrl = new URL("https://ethna.me/_api/dnslink?name=puremix.eth");
     const postRes = await lookupDnslink(new Request(postUrl, { method: "POST" }), postUrl, "token");
     assert.equal(postRes.status, 405);
+
+    let queried = "";
+    t.mock.method(globalThis, "fetch", async (target) => {
+        queried = String(target);
+        return new Response(JSON.stringify({
+            Status: 0,
+            Answer: [{ type: 16, TTL: 300, data: `"dnslink=/ipns/${ipns}"` }],
+        }), { headers: { "Content-Type": "application/dns-json" } });
+    });
+    const subUrl = new URL("https://ethna.me/_api/dnslink?name=kinpage.puremix.eth");
+    const subRes = await lookupDnslink(new Request(subUrl), subUrl, "token");
+    assert.equal(subRes.status, 200);
+    assert.match(queried, /name=_dnslink\.kinpage\.puremix\.eth&type=TXT/);
+    const payload = await subRes.json();
+    assert.equal(payload.ok, true);
+    assert.equal(payload.name, "kinpage.puremix.eth");
+    assert.equal(payload.record, `dnslink=/ipns/${ipns}`);
 });

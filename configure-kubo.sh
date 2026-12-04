@@ -8,6 +8,9 @@ ipfs config --json DNS.Resolvers '{"eth.":"https://dns.ethna.me/dns-query"}'
 ipfs config --json Gateway.NoDNSLink true
 ipfs config --json Gateway.PublicGateways '{
   "*.eth": {"Paths": [], "UseSubdomains": false, "NoDNSLink": false},
+  "*.*.eth": {"Paths": [], "UseSubdomains": false, "NoDNSLink": false},
+  "*.*.*.eth": {"Paths": [], "UseSubdomains": false, "NoDNSLink": false},
+  "*.*.*.*.eth": {"Paths": [], "UseSubdomains": false, "NoDNSLink": false},
   "ipns-site.ethna.invalid": {
     "Paths": ["/ipns"],
     "UseSubdomains": true,

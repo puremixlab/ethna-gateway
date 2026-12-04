@@ -1,8 +1,10 @@
 // Live address preview, interactive equation sync, one-shot scroll reveals,
 // and a lazy-mounted halftone dot-matrix footer canvas.
 // The form and page work cleanly without this script.
-const ensName = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.eth$/i;
+const singleEnsName = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.eth$/i;
+const ensName = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*)\.eth$/i;
 const ipnsName = /^[A-Za-z0-9]{2,128}$/;
+const maxEnsNameLength = 244;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
 function destination(input) {
@@ -15,16 +17,17 @@ function destination(input) {
     if (!name) {
         return null;
     }
-    const label = (name.match(ensName) || [])[1];
-    if (!label && (!ipnsName.test(name) || (!prefix && name.length < 32))) {
+    const isEns = name.length <= maxEnsNameLength && ensName.test(name);
+    const singleLabel = (name.match(singleEnsName) || [])[1];
+    if (!isEns && (!ipnsName.test(name) || (!prefix && name.length < 32))) {
         return null;
     }
     const tail = suffix.startsWith("/") ? suffix : `/${suffix}`;
     if (/(^|\/)\.\.?(\/|$)/.test(tail.split(/[?#]/)[0])) {
         return null;
     }
-    if (label && !prefix) {
-        const clean = label.toLowerCase();
+    if (singleLabel && !prefix) {
+        const clean = singleLabel.toLowerCase();
         return {
             mode: "ens",
             name: `${clean}.eth`,
@@ -34,7 +37,7 @@ function destination(input) {
             href: `https://${clean}.ethna.me${tail}`,
         };
     }
-    const targetName = label ? `${label.toLowerCase()}.eth` : name;
+    const targetName = isEns ? name.toLowerCase() : name;
     const shortName = targetName.length > 20 ? `${targetName.slice(0, 8)}…${targetName.slice(-7)}` : targetName;
     return {
         mode: "ipns",

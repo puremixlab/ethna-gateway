@@ -68,6 +68,7 @@ export default {
         const headers = new Headers(request.headers);
         headers.set("X-Ethna-Origin-Token", env.ETHNA_ORIGIN_TOKEN);
         headers.delete("X-Ethna-Ipns-Name");
+        headers.delete("X-Ethna-Ens-Name");
         const label = hostname.slice(0, -gatewaySuffix.length);
         const isIpns = isIpnsLabel(label);
         if (isIpns) {

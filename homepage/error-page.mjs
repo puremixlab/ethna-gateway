@@ -61,7 +61,7 @@ const copy = {
             "invalid-address": {
                 label: "地址格式错误",
                 title: "这个地址无法识别",
-                what: "支持单级 .eth 名称、k51q 开头的 IPNS 名称，以及 /ipns/ 路径。",
+                what: "支持 .eth 名称（含多级子域）、原生 IPNS 名称，以及 /ipns/ 路径。",
                 edit: [true, "在下方改正后重开。"],
                 retry: [false, "原地址重开结果相同。"],
                 later: [false, "非临时故障。"],
@@ -121,7 +121,7 @@ const copy = {
             "invalid-address": {
                 label: "Invalid address",
                 title: "This address can’t be recognized",
-                what: "Use a single-label .eth name, a k51q… IPNS name, or a /ipns/ path.",
+                what: "Use a .eth name (including subdomains), a native IPNS name, or a /ipns/ path.",
                 edit: [true, "Fix it below and reopen."],
                 retry: [false, "Same address, same result."],
                 later: [false, "Not a temporary issue."],

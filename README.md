@@ -2,7 +2,7 @@
 
 `<name>.ethna.me` 对应 `<name>.eth`。Kubo 使用自建的 `dns.ethna.me` 查询 ENS 网站记录，并根据结果获取 IPFS 或 IPNS 内容。Nginx 保留站内路径，Cloudflare 提供公网 HTTPS。
 
-`https://ethna.me/ipns/<IPNS 名称>/` 可以直接访问原始 IPNS，`https://ethna.me/ipns/puremix.eth/` 使用 ENS 解析。首页、文章和文件都可以从这个入口打开。打开页面或点击站内链接时，地址栏保留 `ethna.me/ipns/…`，文件路径和查询参数也会传给站点。页面的相对资源地址以该站点的子域为基准解析。
+`https://ethna.me/ipns/<IPNS 名称>/` 可以直接访问原始 IPNS，`https://ethna.me/ipns/puremix.eth/` 与 `https://ethna.me/ipns/kinpage.puremix.eth/` 等多级 `.eth` 名称使用 ENS 解析。首页、文章和文件都可以从这个入口打开。打开页面或点击站内链接时，地址栏保留 `ethna.me/ipns/…`，文件路径和查询参数也会传给站点。单级 `.eth` 与原生 IPNS 页面的相对资源地址以对应子域为基准解析；多级 `.eth` 页面通过根域路径直接提供并重写站内资源地址。
 
 同一个根域上的路径页面使用浏览器沙盒隔离，页面无法使用同源存储和 Service Worker。需要这些功能的站点可通过各自的子域访问。
 

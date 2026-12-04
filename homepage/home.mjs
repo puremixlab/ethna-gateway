@@ -22,11 +22,14 @@ const copy = {
         description: "在浏览器通过 HTTPS 打开 .eth 网站或原生 IPNS 地址。支持 ENS 解析、DNSLink 查询和保留 /ipns/ 路径。",
         skip: "跳到正文",
         nav: "主导航",
+        navFeatures: "特性",
         navRoutes: "入口",
         navHow: "解析",
-        h1Start: "ENS 与 IPNS 的",
-        h1Key: "公共网关",
-        lead: "输入 .eth 或 IPNS 地址，免插件在浏览器直接打开。",
+        navStart: "立即打开",
+        h1Before: "ENS 与 IPNS 的",
+        h1Key: "去中心化",
+        h1After: "公共网关",
+        lead: "无需插件或本地节点，在任意浏览器通过 HTTPS 直接打开 .eth 与 IPNS 网站。",
         label: "输入地址",
         placeholder: "puremix.eth",
         open: "打开",
@@ -36,23 +39,56 @@ const copy = {
         invalidTitle: "地址无法识别。",
         invalid: "请输入 .eth 名称（含多级子域）、原生 IPNS 名称或 /ipns/ 路径。",
         examples: "试试：",
-        heroMore: "三种入口与解析过程",
-        routesNo: "01",
-        routesKicker: "访问方式",
+        protoLabel: "支持解析与访问协议",
+        featTitle: "为公共访问而构建的网关",
+        f1Title: "免插件直接打开",
+        f1Text: "不用安装浏览器扩展或本地 IPFS 节点，输入域名即可访问。",
+        f2Title: "三种访问入口",
+        f2Text: "支持站点子域、保留 /ipns/ 路径，以及原生 IPNS 公钥直连。",
+        f3Title: "独立域名隔离",
+        f3Text: "单级 .eth 自动映射到独立子域，完整支持本地存储与登录态。",
+        f4Title: "多级子域兼容",
+        f4Text: "多级 .eth 名称通过 /ipns/ 路径沙盒化访问，站内跳转不丢失。",
+        f5Title: "实时 DNSLink 探测",
+        f5Text: "内置 dns.ethna.me 查询接口，随时排查 _dnslink TXT 记录。",
+        f6Title: "统一错误引导",
+        f6Text: "解析失败、节点超时或格式错误时给出明确原因与下一步操作。",
         routesTitle: "三种访问入口",
         aName: "站点子域",
         aText: "独立 HTTPS 域名 · 支持单级 .eth",
         bName: "/ipns/ 路径",
         bText: "保留地址栏路径 · 支持多级 .eth",
         cName: "原生 IPNS",
-        cText: "无需 ENS · 支持公钥与 PeerID",
-        howNo: "02",
-        howKicker: "解析过程",
-        howTitle: "三步打开站点",
+        cText: "无需 ENS · 支持 CIDv1 公钥与 PeerID",
+        ensBlockTitle: "由 ENS 与 DNSLink 驱动",
+        ensBlockText: "网关向 dns.ethna.me 查询 _dnslink.<name> TXT 记录，将人类可读的 .eth 名称映射到对应的 IPNS 指针。",
+        eqBlockTitle: "无需插件，加上后缀即开",
+        eqBlockText: "不需要任何专用客户端。在 .eth 域名后加上 na.me，或通过 /ipns/ 路径即可直接在浏览器访问。",
+        eqTitle: "网关转换",
+        eqReplay: "重播",
+        eqSr: "puremix.eth 加上 na.me，得到浏览器地址 puremix.ethna.me。",
+        eqA: "ENS 名称",
+        eqB: "加上网关后缀",
+        eqC: "浏览器直接打开",
+        eqIpnsA: "IPNS 目标",
+        eqIpnsB: "走根域路径",
+        eqIpnsC: "地址栏保留路径",
+        seqBlockTitle: "三步打开站点",
+        seqBlockText: "浏览器只需发起一次常规 HTTPS 请求，由 ethna.me 在后端完成 DNS 查询、IPNS 指针解析与 IPFS 内容读取。",
         seqBrowser: "浏览器",
         seqGateway: "ethna.me",
         seqDns: "DNS / IPNS",
         seqIpfs: "IPFS 节点",
+        stepsTitle: "开始使用 ethna.me",
+        st1Title: "01 · 输入名称",
+        st1Text: "在顶部输入 .eth 域名、/ipns/ 路径或原生 IPNS 公钥。",
+        st1Btn: "回到输入框",
+        st2Title: "02 · 自动解析",
+        st2Text: "网关读取 DNSLink 记录与最新 IPNS 指针，定位 IPFS 内容哈希。",
+        st2Btn: "查看时序",
+        st3Title: "03 · 安全打开",
+        st3Text: "通过 HTTPS 200 返回站点内容，即开即用。",
+        st3Btn: "打开示例",
         s1Link: "查看 _dnslink.puremix.eth 实时结果",
         s1LinkTpl: "查看 _dnslink.{name} 实时结果",
         dnsHide: "收起结果",
@@ -62,9 +98,6 @@ const copy = {
         dnsError: "查询暂时失败，请稍后重试。",
         dnsRecord: "解析结果",
         current: "当前版本",
-        footColNav: "导航",
-        footColLive: "示例入口",
-        footColProto: "协议",
         footDns: "DNSLink 查询",
         footNative: "原生 IPNS",
         top: "回到顶部",
@@ -76,11 +109,14 @@ const copy = {
         description: "Open ENS .eth websites and native IPNS addresses over HTTPS. Look up DNSLink records or keep the /ipns/ path in your browser.",
         skip: "Skip to content",
         nav: "Main navigation",
+        navFeatures: "Features",
         navRoutes: "Routes",
         navHow: "Resolution",
-        h1Start: "Public gateway for ",
+        navStart: "Get Started",
+        h1Before: "Public gateway for ",
         h1Key: "ENS & IPNS",
-        lead: "Enter a .eth or IPNS address. Open directly in any browser.",
+        h1After: " websites",
+        lead: "Everything you need to effortlessly access content built with ENS and IPNS over HTTPS.",
         label: "Address",
         placeholder: "puremix.eth",
         open: "Open",
@@ -90,9 +126,20 @@ const copy = {
         invalidTitle: "Address not recognized.",
         invalid: "Enter a .eth name (including subdomains), native IPNS name, or /ipns/ path.",
         examples: "Try:",
-        heroMore: "Routes & resolution",
-        routesNo: "01",
-        routesKicker: "Routes",
+        protoLabel: "Supported protocols & identifiers",
+        featTitle: "Built for universal public access",
+        f1Title: "No-extension access",
+        f1Text: "Open decentralized sites directly in any standard browser over HTTPS.",
+        f2Title: "Three live routes",
+        f2Text: "Supports site subdomains, preserved /ipns/ paths, and native IPNS keys.",
+        f3Title: "Dedicated origin",
+        f3Text: "Single-label .eth names map to isolated origins with full storage support.",
+        f4Title: "Subdomain compatible",
+        f4Text: "Multi-level .eth names resolve cleanly under /ipns/ without losing paths.",
+        f5Title: "Live DNSLink lookup",
+        f5Text: "Inspect _dnslink TXT records directly via dns.ethna.me.",
+        f6Title: "Clear error guidance",
+        f6Text: "Actionable status pages when resolution fails or upstream nodes time out.",
         routesTitle: "Three live routes",
         aName: "Site subdomain",
         aText: "Dedicated origin · Single-label .eth",
@@ -100,13 +147,35 @@ const copy = {
         bText: "Preserves path · Multi-level .eth",
         cName: "Native IPNS",
         cText: "No ENS required · CIDv1 key & PeerID",
-        howNo: "02",
-        howKicker: "Resolution",
-        howTitle: "Three steps to a page",
+        ensBlockTitle: "Powered by ENS & DNSLink",
+        ensBlockText: "The gateway queries _dnslink.<name> TXT records on dns.ethna.me to map human-readable .eth names to IPNS pointers.",
+        eqBlockTitle: "Works anywhere",
+        eqBlockText: "You don’t need any special software or extensions. Just append na.me or use /ipns/ and go.",
+        eqTitle: "How it maps",
+        eqReplay: "Replay",
+        eqSr: "puremix.eth plus na.me gives the browser address puremix.ethna.me.",
+        eqA: "ENS name",
+        eqB: "Add gateway suffix",
+        eqC: "Opens over HTTPS",
+        eqIpnsA: "IPNS target",
+        eqIpnsB: "Served under root path",
+        eqIpnsC: "Path stays in address bar",
+        seqBlockTitle: "Three steps to a page",
+        seqBlockText: "Your browser makes a single HTTPS request while ethna.me handles DNSLink lookup, IPNS resolution, and IPFS retrieval.",
         seqBrowser: "Browser",
         seqGateway: "ethna.me",
         seqDns: "DNS / IPNS",
         seqIpfs: "IPFS Node",
+        stepsTitle: "Get started with ethna.me",
+        st1Title: "01 · Enter a name",
+        st1Text: "Type any .eth domain, /ipns/ path, or native IPNS key at the top.",
+        st1Btn: "Try an address",
+        st2Title: "02 · Automatic resolution",
+        st2Text: "The gateway resolves DNSLink and the latest IPNS pointer to an IPFS CID.",
+        st2Btn: "See sequence",
+        st3Title: "03 · Open over HTTPS",
+        st3Text: "Served directly with HTTP 200 in your browser.",
+        st3Btn: "Open example",
         s1Link: "Inspect live _dnslink.puremix.eth query",
         s1LinkTpl: "Inspect live _dnslink.{name} query",
         dnsHide: "Hide result",
@@ -116,9 +185,6 @@ const copy = {
         dnsError: "Lookup failed. Please try again.",
         dnsRecord: "Record",
         current: "CID",
-        footColNav: "Page",
-        footColLive: "Live routes",
-        footColProto: "Protocol",
         footDns: "DNSLink query",
         footNative: "Native IPNS",
         top: "Back to top",
@@ -166,8 +232,8 @@ function markup(url, language, invalidInput) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="${escapeHtml(t.description)}">
-    <meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101110" media="(prefers-color-scheme: dark)">
     <title>${escapeHtml(t.title)}</title>
     ${invalid ? '<meta name="robots" content="noindex">' : indexMetadata(url, language, t)}
     ${language === "en" ? `<link rel="preload" href="${fontPath}" as="font" type="font/woff2" crossorigin>` : ""}
@@ -181,36 +247,37 @@ function markup(url, language, invalidInput) {
         <div class="wrap bar-inner">
             ${brandHtml(home)}
             <nav aria-label="${t.nav}">
+                <a class="nav-section" href="#features">${t.navFeatures}</a>
                 <a class="nav-section" href="#routes">${t.navRoutes}</a>
                 <a class="nav-section" href="#how">${t.navHow}</a>
                 ${langSwitchHtml(language, "/?lang=zh", "/?lang=en")}
+                <a class="limo-cta nav-cta" href="#site-address">${t.navStart}</a>
             </nav>
         </div>
     </header>
 
     <main id="main">
+        <!-- 1. Centered Hero with pixel-block motif & mint-green keyword highlight -->
         <section class="wrap hero" aria-labelledby="page-title">
-            <svg class="hero-art" viewBox="0 0 960 420" fill="none" aria-hidden="true">
-                <circle cx="140" cy="210" r="118" class="hero-ring" />
-                <circle cx="140" cy="210" r="64" class="hero-ring hero-ring-dashed" />
-                <circle cx="820" cy="210" r="118" class="hero-ring" />
-                <circle cx="820" cy="210" r="64" class="hero-ring hero-ring-dashed" />
-                <path class="hero-arc" d="M140 92 C 340 28, 620 28, 820 92" />
-                <path class="hero-arc hero-arc-accent" d="M140 328 C 340 392, 620 392, 820 328" />
-                <line x1="22" y1="210" x2="938" y2="210" class="hero-axis" />
-                <rect x="134" y="204" width="12" height="12" class="hero-dot-ink" />
-                <rect x="814" y="204" width="12" height="12" class="hero-dot-accent" />
-                <polygon points="480,26 490,36 480,46 470,36" class="hero-dot-accent" />
+            <svg class="hero-pixels" viewBox="0 0 280 56" width="280" height="56" fill="none" aria-hidden="true">
+                <rect x="20" y="18" width="12" height="12" fill="currentColor" opacity="0.14"/>
+                <rect x="44" y="6" width="12" height="12" fill="currentColor" opacity="0.22"/>
+                <rect x="68" y="30" width="12" height="12" fill="var(--mint)"/>
+                <rect x="104" y="18" width="12" height="12" fill="currentColor" opacity="0.18"/>
+                <rect x="134" y="6" width="12" height="12" fill="var(--mint)"/>
+                <rect x="164" y="30" width="12" height="12" fill="currentColor" opacity="0.14"/>
+                <rect x="200" y="18" width="12" height="12" fill="var(--peach)"/>
+                <rect x="236" y="8" width="12" height="12" fill="currentColor" opacity="0.2"/>
             </svg>
             <div class="hero-main">
-                <h1 id="page-title">${t.h1Start}<span class="h1-key">${t.h1Key}</span></h1>
+                <h1 id="page-title">${t.h1Before}<span class="h1-mark">${t.h1Key}</span>${t.h1After}</h1>
                 <p class="hero-lead">${t.lead}</p>
                 <form class="open" action="/" method="get" data-open>
                     <input type="hidden" name="lang" value="${language}">
                     <label class="sr-only" for="site-address">${t.label}</label>
-                    <div class="field${invalid ? " is-invalid" : ""}">
+                    <div class="field limo-field${invalid ? " is-invalid" : ""}">
                         <input id="site-address" name="site" type="text" inputmode="url" enterkeyhint="go" maxlength="2048" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${t.placeholder}" value="${inputValue}" required${invalid ? ' aria-invalid="true" aria-describedby="address-error"' : ""}>
-                        <button class="btn" type="submit">${t.open} <span class="btn-arrow" aria-hidden="true">→</span></button>
+                        <button class="btn limo-btn" type="submit">${t.open} <span class="btn-arrow" aria-hidden="true">→</span></button>
                     </div>
                     ${invalid ? `<p id="address-error" class="form-error" role="alert"><strong>${t.invalidTitle}</strong> ${t.invalid}</p>` : ""}
                     <p class="preview" data-preview data-ok="${t.willOpen}" data-bad="${t.cannotOpen}" data-hint="${escapeHtml(t.invalidHint)}">
@@ -224,83 +291,210 @@ function markup(url, language, invalidInput) {
                     <span class="example-item"><a href="${examplePath}" data-fill="/ipns/puremix.eth">ethna.me/ipns/puremix.eth</a><a class="example-go" href="${examplePath}" aria-label="${escapeHtml(t.open)} ethna.me/ipns/puremix.eth">↗</a></span>
                 </p>
             </div>
-            <a class="hero-more" href="#routes">${t.heroMore} <span aria-hidden="true">↓</span></a>
         </section>
 
-        <nav class="mobile-nav wrap" aria-label="${t.nav}">
-            <a href="#routes">${t.navRoutes}</a>
-            <a href="#how">${t.navHow}</a>
-        </nav>
+        <!-- 2. Protocol Strip Bar (hard offset shadow pill) -->
+        <section class="wrap proto-wrap" aria-label="${t.protoLabel}">
+            <div class="proto-bar">
+                <span class="proto-label">${t.protoLabel}</span>
+                <ul class="proto-list">
+                    <li>ENS (.eth)</li>
+                    <li>DNSLink</li>
+                    <li>IPNS</li>
+                    <li>IPFS</li>
+                    <li>CIDv1</li>
+                    <li>PeerID</li>
+                    <li>HTTPS</li>
+                </ul>
+            </div>
+        </section>
 
-        <section class="sec" id="routes" aria-labelledby="routes-title">
-            <div class="wrap">
-                <div class="sec-head">
-                    <p class="sec-no"><span>${t.routesNo}</span> ${t.routesKicker}</p>
-                    <h2 id="routes-title">${t.routesTitle}</h2>
-                </div>
+        <!-- 3. 2x3 Feature Grid with Pixel-Art SVG Icons -->
+        <section class="wrap sec-white" id="features" aria-labelledby="feat-title">
+            <h2 id="feat-title" class="sec-title">${t.featTitle}</h2>
+            <ul class="feat-grid">
+                <li class="feat-item" data-reveal>
+                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                        <rect x="4" y="6" width="24" height="20" stroke="currentColor" stroke-width="2"/>
+                        <path d="M4 12h24" stroke="currentColor" stroke-width="2"/>
+                        <rect x="8" y="8" width="3" height="2" fill="currentColor"/>
+                        <rect x="13" y="8" width="3" height="2" fill="currentColor"/>
+                    </svg>
+                    <h3>${t.f1Title}</h3>
+                    <p>${t.f1Text}</p>
+                </li>
+                <li class="feat-item" data-reveal>
+                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                        <rect x="4" y="4" width="10" height="10" stroke="currentColor" stroke-width="2"/>
+                        <rect x="18" y="4" width="10" height="10" fill="var(--mint)" stroke="currentColor" stroke-width="2"/>
+                        <rect x="11" y="18" width="10" height="10" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h3>${t.f2Title}</h3>
+                    <p>${t.f2Text}</p>
+                </li>
+                <li class="feat-item" data-reveal>
+                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                        <rect x="6" y="6" width="20" height="20" stroke="currentColor" stroke-width="2"/>
+                        <rect x="11" y="11" width="10" height="10" fill="var(--mint)" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h3>${t.f3Title}</h3>
+                    <p>${t.f3Text}</p>
+                </li>
+                <li class="feat-item" data-reveal>
+                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                        <path d="M6 8h8v8H6zM18 8h8v8h-8zM6 20h20" stroke="currentColor" stroke-width="2"/>
+                        <rect x="13" y="18" width="6" height="6" fill="var(--peach)" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h3>${t.f4Title}</h3>
+                    <p>${t.f4Text}</p>
+                </li>
+                <li class="feat-item" data-reveal>
+                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                        <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 20l7 7" stroke="currentColor" stroke-width="2.5"/>
+                        <rect x="11" y="12" width="6" height="4" fill="var(--mint)"/>
+                    </svg>
+                    <h3>${t.f5Title}</h3>
+                    <p>${t.f5Text}</p>
+                </li>
+                <li class="feat-item" data-reveal>
+                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                        <rect x="5" y="4" width="22" height="24" stroke="currentColor" stroke-width="2"/>
+                        <path d="M10 11h12M10 17h8" stroke="currentColor" stroke-width="2"/>
+                        <rect x="10" y="21" width="6" height="3" fill="var(--peach)"/>
+                    </svg>
+                    <h3>${t.f6Title}</h3>
+                    <p>${t.f6Text}</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 4. Solid Black Pixel-Stepped Band: Three Live Routes -->
+        <section class="band-black" id="routes" aria-labelledby="routes-title">
+            <div class="pixel-edge pixel-edge-top-black" aria-hidden="true"></div>
+            <div class="wrap band-inner">
+                <h2 id="routes-title" class="band-title">${t.routesTitle}</h2>
                 <ol class="routes">
                     <li class="route-card" data-reveal>
-                        <div class="route-top">
-                            <span class="route-key" aria-hidden="true">A</span>
-                            <svg class="route-ico" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
-                                <rect x="4" y="6" width="24" height="20" stroke="currentColor" stroke-width="1.6"/>
-                                <path d="M4 12h24" stroke="currentColor" stroke-width="1.4"/>
-                                <rect x="8" y="8.5" width="4" height="1.8" fill="var(--accent)"/>
-                            </svg>
-                        </div>
+                        <span class="route-badge">A</span>
                         <h3>${t.aName}</h3>
                         <a class="route-url" href="${exampleSite}">puremix.ethna.me</a>
                         <p>${t.aText}</p>
                     </li>
                     <li class="route-card" data-reveal>
-                        <div class="route-top">
-                            <span class="route-key" aria-hidden="true">B</span>
-                            <svg class="route-ico" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
-                                <rect x="4" y="6" width="24" height="20" stroke="currentColor" stroke-width="1.6"/>
-                                <path d="M12 6v20M12 16h16" stroke="currentColor" stroke-width="1.4"/>
-                                <rect x="16" y="10" width="8" height="2.2" fill="var(--accent)"/>
-                            </svg>
-                        </div>
+                        <span class="route-badge">B</span>
                         <h3>${t.bName}</h3>
                         <a class="route-url" href="${examplePath}">ethna.me/ipns/puremix.eth</a>
                         <p>${t.bText}</p>
                     </li>
                     <li class="route-card" data-reveal>
-                        <div class="route-top">
-                            <span class="route-key" aria-hidden="true">C</span>
-                            <svg class="route-ico" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
-                                <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" stroke="currentColor" stroke-width="1.6"/>
-                                <circle cx="16" cy="16" r="3.5" fill="var(--accent)"/>
-                            </svg>
-                        </div>
+                        <span class="route-badge">C</span>
                         <h3>${t.cName}</h3>
                         <a class="route-url" href="${exampleIpns}">ethna.me/ipns/${ipnsShort}</a>
                         <p>${t.cText}</p>
                     </li>
                 </ol>
             </div>
+            <div class="pixel-edge pixel-edge-bot-black" aria-hidden="true"></div>
         </section>
 
-        <section class="sec" id="how" aria-labelledby="how-title">
-            <div class="wrap">
-                <div class="sec-head">
-                    <p class="sec-no"><span>${t.howNo}</span> ${t.howKicker}</p>
-                    <h2 id="how-title">${t.howTitle}</h2>
+        <!-- 5. Alternating 2-Column Visual Blocks (Powered by ENS + Sequence Diagram) -->
+        <section class="wrap sec-white" id="how" aria-labelledby="how-title">
+            <div class="split-block">
+                <div class="split-vis dns-diag" data-reveal aria-hidden="true">
+                    <svg viewBox="0 0 360 220" width="360" height="220" fill="none">
+                        <!-- Top node: .eth domain -->
+                        <g class="dns-n1">
+                            <rect x="64" y="16" width="232" height="50" rx="10" class="dns-card-shadow" />
+                            <rect x="60" y="12" width="232" height="50" rx="10" class="dns-card-white" />
+                            <polygon points="88,26 97,37 88,48 79,37" stroke="currentColor" stroke-width="1.8" fill="var(--mint)"/>
+                            <text class="dns-card-text" x="112" y="42">puremix.eth</text>
+                        </g>
+
+                        <!-- Connector + TXT badge -->
+                        <line x1="176" y1="62" x2="176" y2="152" class="dns-dash" pathLength="100" />
+                        <g class="dns-n2">
+                            <rect x="94" y="92" width="164" height="28" rx="6" class="dns-card-peach" />
+                            <text class="dns-badge-text" x="176" y="110" text-anchor="middle">_dnslink · TXT</text>
+                        </g>
+
+                        <!-- Bottom node: IPNS target -->
+                        <g class="dns-n3">
+                            <rect x="34" y="156" width="292" height="52" rx="10" class="dns-card-shadow" />
+                            <rect x="30" y="152" width="292" height="52" rx="10" class="dns-card-mint" />
+                            <text class="dns-card-text" x="176" y="183" text-anchor="middle">dnslink=/ipns/k51q…</text>
+                        </g>
+                    </svg>
                 </div>
-                <figure class="viz viz-sequence" data-reveal aria-label="${t.howTitle}">
+                <div class="split-copy">
+                    <h2>${t.ensBlockTitle}</h2>
+                    <p>${t.ensBlockText}</p>
+                    <div class="diag-foot">
+                        <a class="limo-cta dns-trigger" href="${dnslinkQuery}" data-dns-trigger data-name="puremix.eth" data-open-label="${escapeHtml(t.s1Link)}" data-open-tpl="${escapeHtml(t.s1LinkTpl)}" data-close-label="${escapeHtml(t.dnsHide)}" aria-expanded="false" aria-controls="dnslink-panel">
+                            <span data-dns-label>${t.s1Link}</span> <span class="dns-caret" aria-hidden="true">↓</span>
+                        </a>
+                        <div id="dnslink-panel" class="dns-panel" data-dns-panel hidden
+                            data-loading="${escapeHtml(t.dnsLoading)}"
+                            data-refresh="${escapeHtml(t.dnsRefresh)}"
+                            data-empty="${escapeHtml(t.dnsEmpty)}"
+                            data-error="${escapeHtml(t.dnsError)}"
+                            data-record="${escapeHtml(t.dnsRecord)}"
+                            aria-live="polite">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="split-block split-eq">
+                <div class="split-copy">
+                    <h2>${t.eqBlockTitle}</h2>
+                    <p>${t.eqBlockText}</p>
+                </div>
+                <figure class="eq limo-card" data-eq
+                    data-ens-a="${escapeHtml(t.eqA)}"
+                    data-ens-b="${escapeHtml(t.eqB)}"
+                    data-ens-c="${escapeHtml(t.eqC)}"
+                    data-ipns-a="${escapeHtml(t.eqIpnsA)}"
+                    data-ipns-b="${escapeHtml(t.eqIpnsB)}"
+                    data-ipns-c="${escapeHtml(t.eqIpnsC)}">
+                    <figcaption class="eq-head">
+                        <span>${t.eqTitle}</span>
+                        <button class="eq-replay" type="button" data-replay hidden>${t.eqReplay} <span aria-hidden="true">↻</span></button>
+                    </figcaption>
+                    <p class="sr-only">${t.eqSr}</p>
+                    <div class="eq-body" aria-hidden="true">
+                        <div class="eq-row eq-a">
+                            <span class="eq-op"></span>
+                            <code class="eq-v" data-eq-a>puremix.eth</code>
+                            <p class="eq-note" data-eq-na>${t.eqA}</p>
+                        </div>
+                        <div class="eq-row eq-b">
+                            <span class="eq-op">+</span>
+                            <code class="eq-v" data-eq-b><span class="ghost">puremix.eth</span><span class="na">na.me</span></code>
+                            <p class="eq-note" data-eq-nb>${t.eqB}</p>
+                        </div>
+                        <div class="eq-rule"></div>
+                        <a class="eq-row eq-c" data-eq-link href="${exampleSite}" tabindex="-1">
+                            <span class="eq-op">=</span>
+                            <code class="eq-v" data-eq-c>puremix.<span class="na">ethna.me</span></code>
+                            <p class="eq-note" data-eq-nc>${t.eqC}</p>
+                        </a>
+                    </div>
+                </figure>
+            </div>
+
+            <div class="split-block split-seq">
+                <figure class="viz viz-sequence limo-card" data-reveal aria-label="${t.howTitle}">
                     <svg viewBox="0 0 760 250" width="760" height="250" fill="none">
                         <g class="seq-actors">
                             <a href="${exampleSite}">
                                 <rect x="30" y="16" width="120" height="34" class="viz-end-box" />
                                 <text class="viz-end-code" x="90" y="38" text-anchor="middle">${t.seqBrowser}</text>
                             </a>
-
                             <rect x="220" y="16" width="120" height="34" class="viz-box" />
                             <text class="viz-code" x="280" y="38" text-anchor="middle">${t.seqGateway}</text>
-
                             <rect x="410" y="16" width="120" height="34" class="viz-box" />
                             <text class="viz-code" x="470" y="38" text-anchor="middle">${t.seqDns}</text>
-
                             <rect x="600" y="16" width="120" height="34" class="viz-box" />
                             <text class="viz-code" x="660" y="38" text-anchor="middle">${t.seqIpfs}</text>
                         </g>
@@ -323,57 +517,69 @@ function markup(url, language, invalidInput) {
                         <text class="viz-tag" x="185" y="204" text-anchor="middle">03 · HTTPS 200</text>
                     </svg>
                 </figure>
-                <div class="diag-foot">
-                    <a class="dns-trigger" href="${dnslinkQuery}" data-dns-trigger data-name="puremix.eth" data-open-label="${escapeHtml(t.s1Link)}" data-open-tpl="${escapeHtml(t.s1LinkTpl)}" data-close-label="${escapeHtml(t.dnsHide)}" aria-expanded="false" aria-controls="dnslink-panel">
-                        <span data-dns-label>${t.s1Link}</span> <span class="dns-caret" aria-hidden="true">↓</span>
-                    </a>
-                    <div id="dnslink-panel" class="dns-panel" data-dns-panel hidden
-                        data-loading="${escapeHtml(t.dnsLoading)}"
-                        data-refresh="${escapeHtml(t.dnsRefresh)}"
-                        data-empty="${escapeHtml(t.dnsEmpty)}"
-                        data-error="${escapeHtml(t.dnsError)}"
-                        data-record="${escapeHtml(t.dnsRecord)}"
-                        aria-live="polite">
-                    </div>
+                <div class="split-copy">
+                    <h2 id="how-title">${t.seqBlockTitle}</h2>
+                    <p>${t.seqBlockText}</p>
                 </div>
             </div>
         </section>
+
+        <!-- 6. Mint-Green Pixel-Stepped Onboarding Band -->
+        <section class="band-mint" aria-labelledby="steps-title">
+            <div class="pixel-edge pixel-edge-top-mint" aria-hidden="true"></div>
+            <div class="wrap band-inner steps-inner">
+                <h2 id="steps-title" class="band-title">${t.stepsTitle}</h2>
+                <ol class="steps-stack">
+                    <li class="step-item" data-reveal>
+                        <div class="step-ico">01</div>
+                        <h3>${t.st1Title}</h3>
+                        <p>${t.st1Text}</p>
+                        <a class="limo-cta limo-cta-white" href="#site-address">${t.st1Btn}</a>
+                    </li>
+                    <li class="step-item" data-reveal>
+                        <div class="step-ico">02</div>
+                        <h3>${t.st2Title}</h3>
+                        <p>${t.st2Text}</p>
+                        <a class="limo-cta limo-cta-white" href="#how">${t.st2Btn}</a>
+                    </li>
+                    <li class="step-item" data-reveal>
+                        <div class="step-ico">03</div>
+                        <h3>${t.st3Title}</h3>
+                        <p>${t.st3Text}</p>
+                        <a class="limo-cta limo-cta-white" href="${exampleSite}">${t.st3Btn} ↗</a>
+                    </li>
+                </ol>
+            </div>
+            <div class="pixel-edge pixel-edge-bot-mint" aria-hidden="true"></div>
+        </section>
     </main>
 
-    <footer class="foot">
-        <div class="wrap foot-grid">
-            <div class="foot-brand">
-                ${brandHtml(home)}
-                <p>${t.footer}</p>
+    <!-- 7. Rounded Card Footer with Hard Offset Shadow -->
+    <footer class="wrap foot-wrap">
+        <div class="foot-card">
+            <div class="foot-top">
+                <div class="foot-brand">
+                    ${brandHtml(home)}
+                </div>
+                <ul class="foot-links">
+                    <li><a href="#features">${t.navFeatures}</a></li>
+                    <li><a href="#routes">${t.navRoutes}</a></li>
+                    <li><a href="#how">${t.navHow}</a></li>
+                    <li><a href="${dnslinkQuery}">${t.footDns}</a></li>
+                    <li><a href="/?lang=zh">中文</a></li>
+                    <li><a href="/?lang=en">English</a></li>
+                </ul>
             </div>
-            <div class="foot-cols">
-                <div class="foot-col">
-                    <h3>${t.footColNav}</h3>
-                    <ul>
-                        <li><a href="#routes">${t.navRoutes}</a></li>
-                        <li><a href="#how">${t.navHow}</a></li>
-                        <li><a href="#top">${t.top} ↑</a></li>
-                    </ul>
-                </div>
-                <div class="foot-col">
-                    <h3>${t.footColLive}</h3>
-                    <ul>
-                        <li><a href="${exampleSite}">puremix.ethna.me</a></li>
-                        <li><a href="${examplePath}">/ipns/puremix.eth</a></li>
-                        <li><a href="${exampleIpns}">${t.footNative}</a></li>
-                    </ul>
-                </div>
-                <div class="foot-col">
-                    <h3>${t.footColProto}</h3>
-                    <ul>
-                        <li><a href="${dnslinkQuery}">${t.footDns}</a></li>
-                        <li><a href="/?lang=zh">中文</a></li>
-                        <li><a href="/?lang=en">English</a></li>
-                    </ul>
-                </div>
+            <div class="foot-bot">
+                <p class="foot-note">${t.footer}</p>
+                <ul class="foot-links">
+                    <li><a href="${exampleSite}">puremix.ethna.me</a></li>
+                    <li><a href="${examplePath}">/ipns/puremix.eth</a></li>
+                    <li><a href="${exampleIpns}">${t.footNative}</a></li>
+                    <li><a href="#top">${t.top} ↑</a></li>
+                </ul>
             </div>
         </div>
-        <div class="foot-scene" data-foot-scene></div>
     </footer>
 </body>
 </html>`;

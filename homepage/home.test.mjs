@@ -28,7 +28,7 @@ test("serves both localized homepages and accepts HEAD", async () => {
     assert.equal(chinese.status, 200);
     assert.equal(chinese.headers.get("Content-Language"), "zh-CN");
     const html = await chinese.text();
-    assert.match(html, /ENS 与 IPNS 的<span class="h1-key">公共网关<\/span>/);
+    assert.match(html, /ENS 与 IPNS 的<span class="h1-mark">去中心化<\/span>公共网关/);
     assert.match(html, /href="https:\/\/puremix\.ethna\.me\/"[^>]*>puremix\.ethna\.me<\/a>/);
     assert.match(html, /href="https:\/\/ethna\.me\/ipns\/puremix\.eth\/"[^>]*>ethna\.me\/ipns\/puremix\.eth<\/a>/);
     assert.match(html, /三种访问入口/);
@@ -37,7 +37,7 @@ test("serves both localized homepages and accepts HEAD", async () => {
     const english = request("/?lang=en", { headers: { "Accept-Language": "zh" } });
     assert.equal(english.headers.get("Content-Language"), "en");
     const englishHtml = await english.text();
-    assert.match(englishHtml, /Public gateway for <span class="h1-key">ENS & IPNS<\/span>/);
+    assert.match(englishHtml, /Public gateway for <span class="h1-mark">ENS & IPNS<\/span> websites/);
     assert.match(englishHtml, /Three live routes/);
     assert.equal(request("/", { method: "HEAD" }).body, null);
 });
@@ -355,7 +355,7 @@ test("includes accessibility, preload, and error primary-action details", async 
     const enHtml = await request("/?lang=en").text();
     assert.doesNotMatch(zhHtml, /rel="preload"[^>]*bricolage\.woff2/);
     assert.match(enHtml, /rel="preload"[^>]*bricolage\.woff2/);
-    assert.match(zhHtml, /class="viz viz-sequence"/);
+    assert.match(zhHtml, /class="viz viz-sequence/);
     assert.match(zhHtml, /data-preview-live/);
     assert.doesNotMatch(zhHtml, /data-preview[^>]*aria-live/);
 

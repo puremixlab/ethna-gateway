@@ -1,6 +1,6 @@
 export const gatewayDomain = "ethna.me";
 export const gatewayOrigin = `https://${gatewayDomain}`;
-export const assetVersion = "v13";
+export const assetVersion = "v21";
 export const fontPath = `/_ethna/${assetVersion}/bricolage.woff2`;
 export const logoPath = `/_ethna/${assetVersion}/logo.svg`;
 export const shareImagePath = `/_ethna/${assetVersion}/social.png`;

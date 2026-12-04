@@ -51,18 +51,79 @@ function destination(input) {
     };
 }
 
-// 1. Live address preview + debounced SR announcement + DNSLink target sync
+// 1. Live address preview + interactive equation sync + debounced SR announcement + DNSLink sync
 const preview = document.querySelector("[data-preview]");
 const previewLive = document.querySelector("[data-preview-live]");
 const input = document.getElementById("site-address");
+const eq = document.querySelector("[data-eq]");
+const eqA = eq?.querySelector("[data-eq-a]");
+const eqB = eq?.querySelector("[data-eq-b]");
+const eqC = eq?.querySelector("[data-eq-c]");
+const eqLink = eq?.querySelector("[data-eq-link]");
+const eqNa = eq?.querySelector("[data-eq-na]");
+const eqNb = eq?.querySelector("[data-eq-nb]");
+const eqNc = eq?.querySelector("[data-eq-nc]");
 const dnsTrigger = document.querySelector("[data-dns-trigger]");
 const dnsPanel = document.querySelector("[data-dns-panel]");
 const dnsLabel = dnsTrigger?.querySelector("[data-dns-label]");
+
+function syncEquation(target, animate) {
+    if (!eq || !eqA || !eqB || !eqC || !eqLink) {
+        return;
+    }
+    if (!target) {
+        const typed = input?.value.trim() || "";
+        const shortTyped = typed.length > 20 ? `${typed.slice(0, 8)}…${typed.slice(-7)}` : typed;
+        eq.classList.add("is-invalid");
+        eqA.textContent = shortTyped || "…";
+        eqB.textContent = "?";
+        eqC.textContent = "?";
+        eqLink.removeAttribute("href");
+        return;
+    }
+    eq.classList.remove("is-invalid");
+    const naSpan = (text) => {
+        const el = document.createElement("span");
+        el.className = "na";
+        el.textContent = text;
+        return el;
+    };
+    const ghostSpan = (text) => {
+        const el = document.createElement("span");
+        el.className = "ghost";
+        el.textContent = text;
+        return el;
+    };
+
+    if (target.mode === "ens") {
+        eqA.textContent = target.name;
+        eqB.replaceChildren(ghostSpan(target.name), naSpan("na.me"));
+        eqC.replaceChildren(target.name.slice(0, -3), naSpan("ethna.me"));
+        eqNa.textContent = eq.dataset.ensA;
+        eqNb.textContent = eq.dataset.ensB;
+        eqNc.textContent = eq.dataset.ensC;
+    } else {
+        eqA.textContent = target.name;
+        eqB.replaceChildren(naSpan("ethna.me/ipns/"));
+        eqC.replaceChildren(naSpan("ethna.me/ipns/"), target.name);
+        eqNa.textContent = eq.dataset.ipnsA;
+        eqNb.textContent = eq.dataset.ipnsB;
+        eqNc.textContent = eq.dataset.ipnsC;
+    }
+    eqLink.href = target.href;
+
+    if (animate && !reduced.matches) {
+        eq.classList.remove("is-sync");
+        void eq.offsetWidth;
+        eq.classList.add("is-sync");
+    }
+}
 
 if (preview && input) {
     const key = preview.querySelector("[data-preview-k]");
     const value = preview.querySelector("[data-preview-v]");
     const field = input.closest(".field");
+    let lastEqKey = "";
     let liveTimer = 0;
 
     const announceLive = (text) => {
@@ -101,6 +162,11 @@ if (preview && input) {
             na.textContent = target.na;
             const displayTail = target.after.replace(/^([^?#]*)\/(?=[?#]|$)/, "$1");
             value.replaceChildren(target.before, na, displayTail);
+            const eqKey = `${target.mode}:${target.name}`;
+            if (eqKey !== lastEqKey) {
+                lastEqKey = eqKey;
+                syncEquation(target, fromInput);
+            }
             if (target.ensName) {
                 syncDnsTrigger(target.ensName);
             }
@@ -110,6 +176,8 @@ if (preview && input) {
         } else {
             key.textContent = preview.dataset.bad;
             value.textContent = preview.dataset.hint;
+            lastEqKey = "";
+            syncEquation(null, false);
             if (fromInput) {
                 announceLive(`${preview.dataset.bad} ${preview.dataset.hint}`);
             }
@@ -133,6 +201,31 @@ if (preview && input) {
     render(false);
 }
 
+// 1b. Equation entrance & replay
+const replay = document.querySelector("[data-replay]");
+if (eq) {
+    const play = () => {
+        eq.classList.remove("is-in", "is-sync");
+        void eq.offsetWidth;
+        eq.classList.add("is-in");
+    };
+    if (reduced.matches || !("IntersectionObserver" in window)) {
+        eq.classList.add("is-in");
+    } else {
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                play();
+                observer.disconnect();
+            }
+        }, { threshold: 0.45 });
+        observer.observe(eq);
+    }
+    if (replay) {
+        replay.hidden = reduced.matches;
+        replay.addEventListener("click", play);
+    }
+}
+
 // 2. One-shot Scroll Reveal + Stagger (never hide elements already in view)
 const reveals = document.querySelectorAll("[data-reveal]");
 if (reveals.length && "IntersectionObserver" in window) {
@@ -154,7 +247,7 @@ if (reveals.length && "IntersectionObserver" in window) {
                     revealObserver.unobserve(entry.target);
                 }
             }
-        }, { threshold: 0.05, rootMargin: "0px 0px 40px 0px" });
+        }, { threshold: 0.28 });
         for (const el of pending) {
             revealObserver.observe(el);
         }

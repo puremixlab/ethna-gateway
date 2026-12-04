@@ -326,54 +326,67 @@ function markup(url, language, invalidInput) {
             <h2 id="feat-title" class="sec-title">${t.featTitle}</h2>
             <ul class="feat-grid">
                 <li class="feat-item" data-reveal>
-                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
-                        <rect x="4" y="6" width="24" height="20" stroke="currentColor" stroke-width="2"/>
-                        <path d="M4 12h24" stroke="currentColor" stroke-width="2"/>
-                        <rect x="8" y="8" width="3" height="2" fill="currentColor"/>
-                        <rect x="13" y="8" width="3" height="2" fill="currentColor"/>
+                    <svg class="px-ico" viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                        <path fill="currentColor" d="M2 4h20v1h1v14h-1v1H2v-1H1V5h1Z"/>
+                        <path fill="var(--mint, #c3efd7)" d="M3 6h18v3H3z"/>
+                        <path fill="var(--paper, #fff)" d="M3 10h18v8H3z"/>
+                        <path fill="currentColor" d="M4 7h2v1H4zm3 0h2v1H7zm6 3h5v2h-2v1h3v2h-2v1h-2v1h-2v2H9v-2h1v-2H7v-2h2v-1h2v-1h2Z"/>
+                        <path fill="var(--peach, #f7cbb2)" d="M13 11h3v1h-2v2h3v1h-2v1h-2v1h-2v-2h1v-1H9v-1h2v-1h2Z"/>
                     </svg>
                     <h3>${t.f1Title}</h3>
                     <p>${t.f1Text}</p>
                 </li>
                 <li class="feat-item" data-reveal>
-                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
-                        <rect x="4" y="4" width="10" height="10" stroke="currentColor" stroke-width="2"/>
-                        <rect x="18" y="4" width="10" height="10" fill="var(--mint)" stroke="currentColor" stroke-width="2"/>
-                        <rect x="11" y="18" width="10" height="10" stroke="currentColor" stroke-width="2"/>
+                    <svg class="px-ico" viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                        <path fill="currentColor" d="M6 11h7V4h5v2h-3v5h3v2h-3v5h3v2h-5v-7H6Z"/>
+                        <path fill="currentColor" d="M2 8h6v1h1v6H8v1H2v-1H1V9h1Zm16-6h4v1h1v4h-1v1h-4V7h-1V3h1Zm0 7h4v1h1v4h-1v1h-4v-1h-1v-4h1Zm0 7h4v1h1v4h-1v1h-4v-1h-1v-4h1Z"/>
+                        <path fill="var(--mint, #c3efd7)" d="M3 10h4v4H3zm16-6h2v2h-2zm0 14h2v2h-2z"/>
+                        <path fill="var(--peach, #f7cbb2)" d="M19 11h2v2h-2z"/>
                     </svg>
                     <h3>${t.f2Title}</h3>
                     <p>${t.f2Text}</p>
                 </li>
                 <li class="feat-item" data-reveal>
-                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
-                        <rect x="6" y="6" width="20" height="20" stroke="currentColor" stroke-width="2"/>
-                        <rect x="11" y="11" width="10" height="10" fill="var(--mint)" stroke="currentColor" stroke-width="2"/>
+                    <svg class="px-ico" viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                        <path fill="currentColor" d="M1 2h6v2H3v4H1zm16 0h6v6h-2V4h-4zM1 16h2v4h4v2H1zm20 0h2v6h-6v-2h4zM1 10h2v4H1zm20 0h2v4h-2z"/>
+                        <path fill="currentColor" d="M10 5h4v1h2v2h1v3h2v7h-1v1H6v-1H5v-7h2V8h1V6h2z"/>
+                        <path fill="var(--paper, #fff)" d="M10 7h4v1h1v3H9V8h1Z"/>
+                        <path fill="var(--mint, #c3efd7)" d="M7 12h10v5H7z"/>
+                        <path fill="currentColor" d="M11 13h2v3h-2z"/>
+                        <path fill="var(--peach, #f7cbb2)" d="M16 5h2v2h-2z"/>
                     </svg>
                     <h3>${t.f3Title}</h3>
                     <p>${t.f3Text}</p>
                 </li>
                 <li class="feat-item" data-reveal>
-                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
-                        <path d="M6 8h8v8H6zM18 8h8v8h-8zM6 20h20" stroke="currentColor" stroke-width="2"/>
-                        <rect x="13" y="18" width="6" height="6" fill="var(--peach)" stroke="currentColor" stroke-width="2"/>
+                    <svg class="px-ico" viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                        <path fill="currentColor" d="M11 5h2v4h6v4h-2v-2h-4v2h-2v-2H7v2H5V9h6ZM5 15h2v3h4v2H3v-2h2zm12 0h2v3h2v2h-6v-2h2Z"/>
+                        <path fill="currentColor" d="M8 2h8v5H8zM2 12h7v5H2zm13 0h7v5h-7zM1 19h5v3H1zm7 0h5v3H8zm6 0h4v3h-4zm5 0h4v3h-4z"/>
+                        <path fill="var(--mint, #c3efd7)" d="M9 3h6v3H9zM3 13h5v3H3zm13 0h5v3h-5z"/>
+                        <path fill="var(--peach, #f7cbb2)" d="M2 20h3v1H2zm7 0h3v1H9zm6 0h2v1h-2zm5 0h2v1h-2z"/>
                     </svg>
                     <h3>${t.f4Title}</h3>
                     <p>${t.f4Text}</p>
                 </li>
                 <li class="feat-item" data-reveal>
-                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
-                        <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2"/>
-                        <path d="M20 20l7 7" stroke="currentColor" stroke-width="2.5"/>
-                        <rect x="11" y="12" width="6" height="4" fill="var(--mint)"/>
+                    <svg class="px-ico" viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                        <path fill="currentColor" d="M2 5h12v1h1v13H2v-1H1V6h1Z"/>
+                        <path fill="var(--mint, #c3efd7)" d="M3 7h10v10H3Z"/>
+                        <path fill="currentColor" d="M4 9h6v1H4zm0 3h7v1H4zm0 3h4v1H4z"/>
+                        <path fill="currentColor" d="M12 4h6v1h2v2h1v6h-1v2h-1v1h2v2h2v3h-3v-1h-2v-2h-2v-2h-4v-1h-2v-2H9V7h1V5h2Z"/>
+                        <path fill="var(--paper, #fff)" d="M12 6h6v1h1v6h-1v1h-6v-1h-1V7h1Z"/>
+                        <path fill="var(--peach, #f7cbb2)" d="M13 8h4v1h-4zm0 2h4v1h-4zm6 7h1v1h2v2h-1v-1h-2z"/>
                     </svg>
                     <h3>${t.f5Title}</h3>
                     <p>${t.f5Text}</p>
                 </li>
                 <li class="feat-item" data-reveal>
-                    <svg class="px-ico" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
-                        <rect x="5" y="4" width="22" height="24" stroke="currentColor" stroke-width="2"/>
-                        <path d="M10 11h12M10 17h8" stroke="currentColor" stroke-width="2"/>
-                        <rect x="10" y="21" width="6" height="3" fill="var(--peach)"/>
+                    <svg class="px-ico" viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                        <path fill="currentColor" d="M2 4h20v1h1v14h-1v1H2v-1H1V5h1Z"/>
+                        <path fill="var(--mint, #c3efd7)" d="M3 6h18v2H3z"/>
+                        <path fill="var(--paper, #fff)" d="M3 10h18v8H3z"/>
+                        <path fill="currentColor" d="M4 11h2v1h1v1h1v2H7v1H6v1H4v-2h2v-2H4Zm5 4h3v2H9Zm7-5h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-2h1v-1h-4v-2h4v-1h-1Z"/>
+                        <path fill="var(--peach, #f7cbb2)" d="M17 12h1v1h2v2h-2v1h-1v-2h-3v-1h3Z"/>
                     </svg>
                     <h3>${t.f6Title}</h3>
                     <p>${t.f6Text}</p>

@@ -102,6 +102,12 @@ const copy = {
         footNative: "原生 IPNS",
         top: "回到顶部",
         footer: "ENS 与 IPNS 公共网关",
+        palettesLabel: "切换配色",
+        pMint: "薄荷绿",
+        pTerra: "陶土橙",
+        pCobalt: "晴钴蓝",
+        pLime: "酸柠黄",
+        pLav: "淡紫",
     },
     en: {
         lang: "en",
@@ -189,6 +195,12 @@ const copy = {
         footNative: "Native IPNS",
         top: "Back to top",
         footer: "Public ENS & IPNS gateway",
+        palettesLabel: "Switch palette",
+        pMint: "Mint",
+        pTerra: "Terracotta",
+        pCobalt: "Cobalt",
+        pLime: "Lime",
+        pLav: "Lavender",
     },
 };
 
@@ -581,6 +593,13 @@ function markup(url, language, invalidInput) {
             </div>
         </div>
     </footer>
+    <div class="palette-bar" role="group" aria-label="${t.palettesLabel}" data-palette-bar>
+        <button type="button" class="pal-btn is-active" data-palette="mint" aria-pressed="true"><span class="pal-dot pal-mint"></span>${t.pMint}</button>
+        <button type="button" class="pal-btn" data-palette="terracotta" aria-pressed="false"><span class="pal-dot pal-terra"></span>${t.pTerra}</button>
+        <button type="button" class="pal-btn" data-palette="cobalt" aria-pressed="false"><span class="pal-dot pal-cobalt"></span>${t.pCobalt}</button>
+        <button type="button" class="pal-btn" data-palette="lime" aria-pressed="false"><span class="pal-dot pal-lime"></span>${t.pLime}</button>
+        <button type="button" class="pal-btn" data-palette="lavender" aria-pressed="false"><span class="pal-dot pal-lav"></span>${t.pLav}</button>
+    </div>
 </body>
 </html>`;
 }

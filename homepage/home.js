@@ -254,6 +254,38 @@ if (reveals.length && "IntersectionObserver" in window) {
     }
 }
 
+// 2b. Live palette switcher (with localStorage persistence)
+const palButtons = document.querySelectorAll("[data-palette]");
+if (palButtons.length) {
+    const applyPalette = (name) => {
+        if (!name || name === "mint") {
+            document.documentElement.removeAttribute("data-palette");
+        } else {
+            document.documentElement.setAttribute("data-palette", name);
+        }
+        for (const b of palButtons) {
+            const active = b.dataset.palette === (name || "mint");
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+        }
+    };
+    try {
+        const saved = localStorage.getItem("ethna-palette");
+        if (saved) {
+            applyPalette(saved);
+        }
+    } catch {}
+    for (const btn of palButtons) {
+        btn.addEventListener("click", () => {
+            const name = btn.dataset.palette;
+            applyPalette(name);
+            try {
+                localStorage.setItem("ethna-palette", name);
+            } catch {}
+        });
+    }
+}
+
 // 3. Inline live DNSLink lookup (stays in-page right below section 02 diagram)
 if (dnsTrigger && dnsPanel) {
     let loadedName = "";
